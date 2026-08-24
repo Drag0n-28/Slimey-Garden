@@ -6,6 +6,7 @@ TagManager:
   tags:
   - TrashSlot
   - PlayerStorageViewport
+  - Water
   layers:
   - Default
   - TransparentFX

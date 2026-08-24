@@ -8,8 +8,8 @@ PhysicsMaterial:
   m_PrefabAsset: {fileID: 0}
   m_Name: Player
   serializedVersion: 2
-  m_DynamicFriction: 1.19
-  m_StaticFriction: 1.41
+  m_DynamicFriction: 2.77
+  m_StaticFriction: 3.41
   m_Bounciness: 0
   m_FrictionCombine: 2
   m_BounceCombine: 3

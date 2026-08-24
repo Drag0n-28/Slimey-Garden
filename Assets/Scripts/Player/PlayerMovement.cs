@@ -1,3 +1,5 @@
+using System.Net.Sockets;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
@@ -6,6 +8,7 @@ public class PlayerMovement : MonoBehaviour
 {
     public float stamina;
     public float maxStamina;
+
     [SerializeField] float walkSpeed;
     [SerializeField] float runSpeed;
     [SerializeField] float jumpForce;
@@ -13,12 +16,16 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float crouchInterpolationSpeed;
     [SerializeField] float currentSpeed = 5;
     [SerializeField] float crouchedColliderScale;
-    [SerializeField] float crouchedSpeed;
     [SerializeField] float runTreshold;
     [SerializeField] float staminaRecoverySpeed;
     [SerializeField] float staminaCoolDown;
     [SerializeField] float flyingCorrectionSpeed;
     [SerializeField] Collider croucedCollider;
+    [SerializeField] float maxWalkSpeed;
+    [SerializeField] float acceleration;
+    [SerializeField] float byouacy;
+    [SerializeField] float stopingForce;
+
     public float walkInterpolationSpeed;
     private float currentStaminaCoolDown;
     private float staticFriction;
@@ -32,7 +39,9 @@ public class PlayerMovement : MonoBehaviour
     private Transform camTransform;
     private CapsuleCollider _collider;
     private PlayerController controller;
-    
+    private bool swimming;
+
+
 
     void Start()
     {
@@ -47,12 +56,12 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
-        //Напрваление движения / Movement Direction
+        //РќР°РїСЂРІР°Р»РµРЅРёРµ РґРІРёР¶РµРЅРёСЏ / Movement Direction
         move = InputManager.inputs["Move"].ReadValue<Vector2>();
-        walkDirection = Vector3.Lerp(walkDirection, transform.TransformDirection(new Vector3(move.x, 0, move.y)), walkInterpolationSpeed * Time.deltaTime);
+        walkDirection = transform.TransformDirection(new(move.x, 0, move.y));
         if (isGrounded && !controller.isInUI)
         {
-            //Прыжок / Jump
+            //РџСЂС‹Р¶РѕРє / Jump
             if (InputManager.inputs["Jump"].WasPressedThisFrame())
             {
                 rb.AddForce(Vector3.up * jumpForce, ForceMode.VelocityChange);
@@ -62,57 +71,92 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        //==================Поворот тела с камерой / Rotating body with camera=================
+        //==================РџРѕРІРѕСЂРѕС‚ С‚РµР»Р° СЃ РєР°РјРµСЂРѕР№ / Rotating body with camera=================
         Vector3 currentRotation = transform.eulerAngles;
         transform.eulerAngles = new Vector3(currentRotation.x, camTransform.eulerAngles.y, currentRotation.z);
 
-        //========================Движение / Movement=========================
+        
 
-        if (!controller.isInUI)
+        //========================Р”РІРёР¶РµРЅРёРµ / Movement=========================
+        //РљРѕРЅС‚СЂРѕР»СЊ СЃРєРѕСЂРѕСЃС‚Рё / Speed control
+        if (move.magnitude != 0)
         {
-            if (isGrounded)
-            {
-
-                _collider.material.staticFriction = staticFriction;
-                _collider.material.dynamicFriction = dynamicFriction;
-                //Ходьба / Walking
-                if (InputManager.inputs["Crouch"].IsPressed())
-                {
-                    rb.linearVelocity = new Vector3(walkDirection.x * crouchedSpeed, rb.linearVelocity.y, walkDirection.z * crouchedSpeed);
-                }
-                else
-                {
-                    rb.linearVelocity = new Vector3(walkDirection.x * currentSpeed, rb.linearVelocity.y, walkDirection.z * currentSpeed);
-                }
-            }
-            else
-            {
-                rb.AddForce(walkDirection * flyingCorrectionSpeed, ForceMode.Acceleration);
-                _collider.material.staticFriction = 0;
-                _collider.material.dynamicFriction = 0;
-            }
-            // Бег / Sprint
             if (InputManager.inputs["Sprint"].IsPressed() && stamina > 0 && move.magnitude > 0.1f && !InputManager.inputs["Crouch"].IsPressed())
             {
-                currentSpeed = runSpeed;
+                currentSpeed = Mathf.Lerp(currentSpeed, runSpeed, walkInterpolationSpeed);
                 stamina -= Time.deltaTime * runTreshold;
                 currentStaminaCoolDown = staminaCoolDown;
             }
+            else if (InputManager.inputs["Crouch"].IsPressed())
+            {
+                currentSpeed = Mathf.Lerp(currentSpeed, walkSpeed / 2, walkInterpolationSpeed * Time.deltaTime);
+            }
             else
             {
-                currentSpeed = walkSpeed;
+                currentSpeed = Mathf.Lerp(currentSpeed, walkSpeed, walkInterpolationSpeed * Time.deltaTime);
             }
+        }
+        else
+        {
+            currentSpeed = 0;
+        }
 
-            //Привсед / Crouching
-            if (InputManager.inputs["Crouch"].IsPressed())
+        if (!controller.isInUI)
+        {
+            if (swimming)
             {
-                croucedCollider.enabled = true;
-                targetHeight = crouchedColliderScale;
+                Vector3 swimDirection = Camera.main.transform.TransformDirection(new Vector3(move.x, 0f, move.y) * currentSpeed);
+                Vector3 force = (swimDirection - rb.linearVelocity) * acceleration;
+                //РџР»Р°РІР°РЅСЊРµ /Swimming
+                if (move.magnitude != 0) 
+                {
+                    rb.AddForce(force, ForceMode.Acceleration);
+                    print(swimDirection);
+                }
+                else
+                {
+                    rb.AddForce(-rb.linearVelocity, ForceMode.Acceleration);
+                }
+
+                    //РљРѕРјРїРµРЅСЃР°С†РёСЏ РіСЂР°РІРёС‚Р°С†РёРё
+                    rb.AddForce(0, -Physics.gravity.y * byouacy, 0, ForceMode.Acceleration);
             }
             else
             {
-                targetHeight = 2f;
-                croucedCollider.enabled = false;
+                Vector3 currentGorizontalSpeed = new(rb.linearVelocity.x, 0, rb.linearVelocity.z);
+                Vector3 force = (walkDirection * currentSpeed - currentGorizontalSpeed) * acceleration;
+                if (isGrounded)
+                {
+                    //РҐРѕРґСЊР±Р° / Walking
+                    if (move.magnitude != 0)
+                    {
+                        rb.AddForce(force, ForceMode.VelocityChange);
+                        print(force);
+                    }
+                    else if(rb.linearVelocity.magnitude > 0)
+                    {
+                        rb.AddForce(-rb.linearVelocity * stopingForce, ForceMode.Acceleration);
+
+                    }
+                }
+                else
+                {
+                    //РљРѕСЂСЂРµРєС‚РёСЂРѕРІРєР° РІ РІРѕР·РґСѓС…Рµ / Correction in air
+                    rb.AddForce(walkDirection * flyingCorrectionSpeed, ForceMode.Acceleration);
+                }
+
+                //РџСЂРёРІСЃРµРґ / Crouching
+                if (InputManager.inputs["Crouch"].IsPressed())
+                {
+                    croucedCollider.enabled = true;
+                    targetHeight = crouchedColliderScale;
+
+                }
+                else
+                {
+                    targetHeight = 2f;
+                    croucedCollider.enabled = false;
+                }
             }
         }
 
@@ -135,15 +179,34 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnCollisionStay(Collision collision)
     {
-        //Приземление / Landing
+        //РџСЂРёР·РµРјР»РµРЅРёРµ / Landing
         if (Physics.Raycast(transform.position, Vector3.down, out RaycastHit hitinfo, 1.3f) && Vector3.Angle(Vector3.up, hitinfo.normal) < slopeAngle)
         {
             isGrounded = true;
+            _collider.material.staticFriction = staticFriction;
+            _collider.material.dynamicFriction = dynamicFriction;
         }
     }
 
     private void OnCollisionExit(Collision collision)
     {
         isGrounded = false;
+        _collider.material.staticFriction = 0;
+        _collider.material.dynamicFriction = 0;
+    }
+    private void OnTriggerStay(Collider other)
+    {
+        if (other.CompareTag("Water"))
+        {
+            swimming = true;
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("Water"))
+        {
+            swimming = false;
+        }
     }
 }

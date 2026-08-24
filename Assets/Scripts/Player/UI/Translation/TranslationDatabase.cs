@@ -32,7 +32,7 @@ public static class TranslationDatabase
     public static void SetLanguage(string language)
     {
         currentLanguage = language;
-        foreach(var text in MonoBehaviour.FindObjectsByType<TranslatableText>(FindObjectsInactive.Include))
+        foreach(var text in MonoBehaviour.FindObjectsByType<TranslatableText>(FindObjectsInactive.Include, FindObjectsSortMode.InstanceID))
         {
             text.Translate();
         }

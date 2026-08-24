@@ -2,10 +2,15 @@ using UnityEngine;
 
 public class SlimeDisabler : MonoBehaviour
 {
-
+    Transform player;
     private void Start()
     {
         GetComponent<SphereCollider>().radius = Slime.thinkingDistance;
+        player = FindAnyObjectByType<PlayerController>().transform;
+    }
+    private void Update()
+    {
+        transform.position = player.position;
     }
 
     private void OnTriggerEnter(Collider other)
