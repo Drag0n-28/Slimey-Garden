@@ -234,9 +234,6 @@ MonoBehaviour:
   directionalLightsOnly:
     m_OverrideState: 0
     m_Value: 0
-  volumetricLightingDensityCutoff:
-    m_OverrideState: 0
-    m_Value: 0
 --- !u!114 &-2170192305178957912
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -585,19 +582,19 @@ MonoBehaviour:
     m_Value: {x: 0, y: 0}
   bottomAltitude:
     m_OverrideState: 1
-    m_Value: 720
+    m_Value: 867.4
   altitudeRange:
     m_OverrideState: 1
-    m_Value: 1249
+    m_Value: 1810.79
   fadeInMode:
-    m_OverrideState: 0
-    m_Value: 0
+    m_OverrideState: 1
+    m_Value: 1
   fadeInStart:
-    m_OverrideState: 0
-    m_Value: 0
+    m_OverrideState: 1
+    m_Value: 7.34
   fadeInDistance:
-    m_OverrideState: 0
-    m_Value: 0
+    m_OverrideState: 1
+    m_Value: 9.91
   numPrimarySteps:
     m_OverrideState: 0
     m_Value: 64
@@ -655,8 +652,8 @@ MonoBehaviour:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
-        time: -0.025001526
-        value: 0.5904846
+        time: 0.013714567
+        value: 0.17477517
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -664,8 +661,17 @@ MonoBehaviour:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.2041687
-        value: 0.99523926
+        time: 0.15461577
+        value: 0.96561563
+        inSlope: 0.034753066
+        outSlope: 0.034753066
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.45507842
+      - serializedVersion: 3
+        time: 0.69927824
+        value: 1.0024071
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -673,8 +679,8 @@ MonoBehaviour:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 1.0041809
-        value: 0.82381594
+        time: 1.000522
+        value: -0.0072458982
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -699,8 +705,8 @@ MonoBehaviour:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.1544281
-        value: 0.9
+        time: 0.26833495
+        value: 0.8992981
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -708,8 +714,8 @@ MonoBehaviour:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 1
-        value: 1
+        time: 1.0129242
+        value: 1.0503235
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -743,8 +749,17 @@ MonoBehaviour:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 1
-        value: 0
+        time: 0.7237285
+        value: 0.34344447
+        inSlope: -0.04727923
+        outSlope: -0.04727923
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.25923148
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 1.0125122
+        value: -0.0038146973
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -765,7 +780,7 @@ MonoBehaviour:
     m_Value: 0.5
   densityMultiplier:
     m_OverrideState: 1
-    m_Value: 0.602
+    m_Value: 0.575
   shapeFactor:
     m_OverrideState: 1
     m_Value: 0.87
@@ -835,8 +850,8 @@ MonoBehaviour:
     m_OverrideState: 1
     m_Value: -26.2
   temporalAccumulationFactor:
-    m_OverrideState: 0
-    m_Value: 0.95
+    m_OverrideState: 1
+    m_Value: 1
   ghostingReduction:
     m_OverrideState: 0
     m_Value: 1
