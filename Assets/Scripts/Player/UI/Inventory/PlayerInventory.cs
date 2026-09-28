@@ -21,12 +21,15 @@ public class PlayerInventory : MonoBehaviour
     private PlayerController player;
     private PlayerStorage playerStorage;
     private PlayerHotbar hotbar;
-
+    private void Awake()
+    {
+        VitalComponents.Register(this);
+        hotbar = FindAnyObjectByType<PlayerHotbar>();
+    }
     public void Start()
     {
-        player = FindAnyObjectByType<PlayerController>();
-        playerStorage = FindAnyObjectByType<PlayerStorage>();
-        hotbar = FindAnyObjectByType<PlayerHotbar>();
+        player = VitalComponents.Get<PlayerController>();
+        playerStorage = VitalComponents.Get<PlayerStorage>();
     }
 
     private void Update()

@@ -25,6 +25,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float acceleration;
     [SerializeField] float byouacy;
     [SerializeField] float stopingForce;
+    [SerializeField] float groundingForce;
 
     public float walkInterpolationSpeed;
     private float currentStaminaCoolDown;
@@ -41,14 +42,16 @@ public class PlayerMovement : MonoBehaviour
     private PlayerController controller;
     private bool swimming;
 
-
-
-    void Start()
+    private void Awake()
     {
         rb = GetComponent<Rigidbody>();
         controller = GetComponent<PlayerController>();
-        camTransform = GetComponentInChildren<Camera>().transform;
+        camTransform = Camera.main.transform;
         _collider = GetComponent<CapsuleCollider>();
+    }
+
+    void Start()
+    {
         staticFriction = _collider.material.staticFriction;
         dynamicFriction = _collider.material.dynamicFriction;
         croucedCollider.enabled = false;
@@ -131,7 +134,7 @@ public class PlayerMovement : MonoBehaviour
                     if (move.magnitude != 0)
                     {
                         rb.AddForce(force, ForceMode.VelocityChange);
-                        print(force);
+                        rb.AddForce(Vector3.down * groundingForce, ForceMode.Acceleration);
                     }
                     else if(rb.linearVelocity.magnitude > 0)
                     {
@@ -141,8 +144,9 @@ public class PlayerMovement : MonoBehaviour
                 }
                 else
                 {
+                    Vector3 direction = new Vector3(walkDirection.x / Mathf.Max(0, 001f, rb.linearVelocity.x), walkDirection.y / Mathf.Max(0, 001f, rb.linearVelocity.y), walkDirection.z / Mathf.Max(0, 001f, rb.linearVelocity.z));
                     //Корректировка в воздухе / Correction in air
-                    rb.AddForce(walkDirection * flyingCorrectionSpeed, ForceMode.Acceleration);
+                    rb.AddForce(direction * flyingCorrectionSpeed, ForceMode.Acceleration);
                 }
 
                 //Привсед / Crouching

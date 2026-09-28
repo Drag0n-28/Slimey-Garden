@@ -17,7 +17,7 @@ public static class TranslationDatabase
         languages.Add(("english", "still_undone"), "Still undone :\\");
         languages.Add(("english", "no_storage_selected"), "No storage selected");
         languages.Add(("english", "enter_name_placeholder"), "Enter name...");
-        //=======Russian==========
+        //=======–усский==========
         languages.Add(("russian", "title"), "Slimey Garden");
         languages.Add(("russian", "inventory"), "»нвентарь");
         languages.Add(("russian", "equipment"), "Ёкипировка");
@@ -32,7 +32,7 @@ public static class TranslationDatabase
     public static void SetLanguage(string language)
     {
         currentLanguage = language;
-        foreach(var text in MonoBehaviour.FindObjectsByType<TranslatableText>(FindObjectsInactive.Include, FindObjectsSortMode.InstanceID))
+        foreach(var text in MonoBehaviour.FindObjectsByType<TranslatableText>(FindObjectsInactive.Include))
         {
             text.Translate();
         }

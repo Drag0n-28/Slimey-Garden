@@ -30,7 +30,7 @@ public class ItemContainer : Interactable
         }
         scroller = FindAnyObjectByType<SidepanelScroller>();
         playerUI = FindAnyObjectByType<PlayerUI>();
-        playerStorage = FindAnyObjectByType<PlayerStorage>();
+        playerStorage = VitalComponents.Get<PlayerStorage>();
     }
     public override void Interact()
     {

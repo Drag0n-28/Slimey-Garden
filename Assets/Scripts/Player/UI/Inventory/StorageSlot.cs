@@ -6,13 +6,13 @@ using System;
 
 public class StorageSlot : MonoBehaviour
 {
-    public KeyValuePair<ItemScriptableObject, int> currentItem;
+    [NonSerialized] public KeyValuePair<ItemScriptableObject, int> currentItem;
     [SerializeField] Image icon;
     [SerializeField] TMP_Text label;
     [SerializeField] Sprite defaultSprite;
-    public Dictionary<Type, string> itemScriptsVariables = new();
+    [NonSerialized] public Dictionary<Type, string> itemScriptsVariables = new();
     public PlayerInventory inventory;
-    public PlayerStorage storage;
+    public PlayerStorage PlayerStorage;
     private RectTransform returnDestination;
     private float interpolationSpeed;
     private RectTransform itemListRect;
@@ -23,12 +23,16 @@ public class StorageSlot : MonoBehaviour
     public bool isClone;
     private bool toSocket;
 
-    private void Start()
+    private void Awake()
     {
         mainUITransform = FindAnyObjectByType<PlayerUI>().transform as RectTransform;
-        button = GetComponent<Button>();
         inventory = FindAnyObjectByType<PlayerInventory>();
-        storage = FindAnyObjectByType<PlayerStorage>();
+        PlayerStorage = FindAnyObjectByType<PlayerStorage>();
+    }
+    private void Start()
+    {
+        button = GetComponent<Button>();
+
     }
 
     public void SetItem(KeyValuePair<ItemScriptableObject, int> item)
@@ -99,16 +103,16 @@ public class StorageSlot : MonoBehaviour
 
     public void SendToStorage()
     {
-        if (storage.currentContainer != null)
+        if (PlayerStorage.currentContainer != null)
         {
             button.interactable = false;
             if (!isInContainer)
             {
                 isInContainer = true;
-                returnDestination = Instantiate(inventory.emptyUIElement, storage.slotList).transform as RectTransform;
-                itemListRect = storage.slotList.transform as RectTransform;
+                returnDestination = Instantiate(inventory.emptyUIElement, PlayerStorage.slotList).transform as RectTransform;
+                itemListRect = PlayerStorage.slotList.transform as RectTransform;
                 inventory.slots.Remove(this);
-                storage.slots.Add(this);
+                PlayerStorage.slots.Add(this);
             }
             else
             {
@@ -116,7 +120,7 @@ public class StorageSlot : MonoBehaviour
                 returnDestination = Instantiate(inventory.emptyUIElement, inventory.itemListRect).transform as RectTransform;
                 itemListRect = inventory.itemListRect.transform as RectTransform;
                 inventory.slots.Add(this);
-                storage.slots.Remove(this);
+                PlayerStorage.slots.Remove(this);
             }
             interpolationSpeed = 10;
             transform.SetParent(mainUITransform);

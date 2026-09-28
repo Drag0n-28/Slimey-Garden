@@ -12,7 +12,7 @@ public class PlayerHotbar : MonoBehaviour
 
     private void Start()
     {
-        controller = FindAnyObjectByType<PlayerController>();
+        controller = VitalComponents.Get<PlayerController>();
     }
 
     private void Update()

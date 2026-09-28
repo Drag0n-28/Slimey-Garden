@@ -1,9 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+[System.Serializable]
 public class Storage
 {
-    public Dictionary<ItemScriptableObject, int> items = new();
+    [SerializeField] public Dictionary<ItemScriptableObject, int> items = new();
 
     public void AddItem(ItemScriptableObject item, int count)
     {

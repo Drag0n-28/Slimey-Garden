@@ -12,11 +12,11 @@ public class PlayerAnimations : MonoBehaviour
     private PlayerController controller;
     private Transform cameraTransform;
 
-    void Start()
+    private void Awake()
     {
         anim = GetComponent<Animator>();
         movement = GetComponent<PlayerMovement>();
-        cameraTransform = GetComponentInChildren<Camera>().transform;
+        cameraTransform = Camera.main.transform;
         controller = GetComponent<PlayerController>();
     }
 

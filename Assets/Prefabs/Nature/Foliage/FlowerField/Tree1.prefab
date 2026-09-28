@@ -48,13 +48,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -3852133925442319520, guid: 18c5209a3e6aeb04e98dc1c6d8aeb662, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: -3412232014622447159, guid: 18c5209a3e6aeb04e98dc1c6d8aeb662, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 680dabee966f93e428f63fcce4ebbbdc, type: 2}
+    - target: {fileID: -121316006452407169, guid: 18c5209a3e6aeb04e98dc1c6d8aeb662, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 18c5209a3e6aeb04e98dc1c6d8aeb662, type: 3}
       propertyPath: m_Name
       value: Tree1_LOD1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 18c5209a3e6aeb04e98dc1c6d8aeb662, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 5481570965864874183, guid: 18c5209a3e6aeb04e98dc1c6d8aeb662, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -132,14 +144,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tree1
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 0a7be724e8a44d042b0077928876f5d6, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3681790978099765340, guid: 0a7be724e8a44d042b0077928876f5d6, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 4817194348643097627, guid: 0a7be724e8a44d042b0077928876f5d6, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 680dabee966f93e428f63fcce4ebbbdc, type: 2}
+    - target: {fileID: 6457708582454128763, guid: 0a7be724e8a44d042b0077928876f5d6, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 7113232789235503381, guid: 0a7be724e8a44d042b0077928876f5d6, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: ef19362f306ea4f4aa8491e953e16735, type: 2}
+      objectReference: {fileID: 2100000, guid: c46e9c39c82c5da4ab0a6a699a163ac0, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -171,7 +195,7 @@ LODGroup:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3189732920893435580}
-  serializedVersion: 2
+  serializedVersion: 3
   m_LocalReferencePoint: {x: 0, y: 9.602811, z: -0.35757685}
   m_Size: 23.643087
   m_FadeMode: 1
@@ -193,6 +217,7 @@ LODGroup:
     renderers:
     - renderer: {fileID: 5483458993056922606}
   m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
 --- !u!23 &4769905089588413176 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 7113232789235503381, guid: 0a7be724e8a44d042b0077928876f5d6, type: 3}
@@ -266,6 +291,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 46b37789ffe8598408ca2df671b2c10f, type: 3}
       propertyPath: m_Name
       value: TreeImposter
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 46b37789ffe8598408ca2df671b2c10f, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

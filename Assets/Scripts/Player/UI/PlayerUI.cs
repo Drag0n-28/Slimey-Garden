@@ -8,6 +8,7 @@ public class PlayerUI : MonoBehaviour
 {
     [SerializeField] RectTransform[] categoryDestinations = new RectTransform[3];
     [SerializeField] float interpolationSpeed;
+
     private Animator animator;
     [SerializeField] RectTransform _transform;
     int currentCategory;
@@ -17,7 +18,7 @@ public class PlayerUI : MonoBehaviour
 
     private void Start()
     {
-        controller = FindAnyObjectByType<PlayerController>();
+        controller = VitalComponents.Get<PlayerController>();
         animator = GetComponent<Animator>();
         cinemachineCamera = FindAnyObjectByType<CinemachinePanTilt>();
         hotbar = FindAnyObjectByType<PlayerHotbar>();

@@ -11,6 +11,11 @@ public class PlayerStorage : MonoBehaviour
     public GameObject noSelectedText;
     [SerializeField] TMP_InputField storageName;
     [SerializeField] TMP_Text storageNameText;
+
+    private void Awake()
+    {
+        VitalComponents.Register(this);
+    }
     public StorageSlot CreateStorageSlot(KeyValuePair<ItemScriptableObject, int> item)
     {
         StorageSlot slot = Instantiate(slotPrefab, slotList).GetComponent<StorageSlot>();

@@ -17,7 +17,7 @@ public class PlayerHUD : MonoBehaviour
 
     private void Start()
     {
-        controller = FindAnyObjectByType<PlayerController>();
+        controller = VitalComponents.Get<PlayerController>();
         movement = controller.GetComponent<PlayerMovement>();
     }
 
@@ -27,7 +27,7 @@ public class PlayerHUD : MonoBehaviour
         oxygen.fillAmount = Mathf.Lerp(oxygen.fillAmount, controller.oxygen / controller.maxOxygen, HUDInterpolationSpeed * Time.deltaTime);
         health.fillAmount = Mathf.Lerp(health.fillAmount, controller.health / controller.maxHealth, HUDInterpolationSpeed * Time.deltaTime);
 
-        if (movement.stamina < movement.maxStamina)
+        if (movement.stamina <= movement.maxStamina)
         {
             staminaTransform.anchoredPosition = new Vector2(staminaTransform.anchoredPosition.x, Mathf.Lerp(staminaTransform.anchoredPosition.y, defaultHUDPos + positionShift, HUDInterpolationSpeed * Time.deltaTime));
             stamina.color = Color.Lerp(stamina.color, new Color(stamina.color.r, stamina.color.g, stamina.color.b, 1), HUDInterpolationSpeed * Time.deltaTime);

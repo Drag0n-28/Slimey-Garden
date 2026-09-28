@@ -6,7 +6,7 @@ public class SlimeDisabler : MonoBehaviour
     private void Start()
     {
         GetComponent<SphereCollider>().radius = Slime.thinkingDistance;
-        player = FindAnyObjectByType<PlayerController>().transform;
+        player = VitalComponents.Get<PlayerController>().transform;
     }
     private void Update()
     {

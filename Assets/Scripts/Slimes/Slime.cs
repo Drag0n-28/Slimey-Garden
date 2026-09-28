@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -68,7 +69,7 @@ public class Slime : MonoBehaviour, IDamagable
     public float attackCD;
     public bool isAttacking;
     public GameObject curiosityObject;
-    public Dictionary<GameObject, ExploredObjectState> exploredObjects = new();
+    [SerializeField] public Dictionary<GameObject, ExploredObjectState> exploredObjects = new();
     public bool isExploring;
     private Vector3 scareObjectDirection;
     public Transform debugDestination;
@@ -84,8 +85,9 @@ public class Slime : MonoBehaviour, IDamagable
     public DebugScenes debugScenes;
     public float lookingFaceShift;
     public Transform debugLookDestination;
-    public Coroutine lookingAtCoroutine;
-    public Coroutine slidingCoroutine;
+    [NonSerialized] public Coroutine lookingAtCoroutine;
+    [NonSerialized] public Coroutine slidingCoroutine;
+
     public float timePerMeter;
     public float maxJumpAcrossSpeed;
     private Vector3 startSize;
@@ -94,16 +96,17 @@ public class Slime : MonoBehaviour, IDamagable
     {
         startSize = transform.localScale;
         animator = GetComponent<Animator>();
-        player = FindAnyObjectByType<PlayerController>();
         playerRb = player.GetComponent<Rigidbody>();
         rb = GetComponent<Rigidbody>();
         skinnedRenderer = GetComponent<SkinnedMeshRenderer>();
-        ingameTime = FindAnyObjectByType<IngameTime>();
 
     }
 
     void Start()
     {
+        player = VitalComponents.Get<PlayerController>();
+        ingameTime = VitalComponents.Get<IngameTime>();
+
         states.Add(SlimeEmotions.Scared, new SlimeScared());
         states.Add(SlimeEmotions.Happy, new SlimeHappy());
         states.Add(SlimeEmotions.Hungry, new SlimeHungry());

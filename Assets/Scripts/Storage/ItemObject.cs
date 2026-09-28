@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -8,13 +9,13 @@ public class ItemObject : Interactable
     [SerializeField] ItemScriptableObject presetItem;
     [SerializeField] int presetCount;
     public List<ItemScript> itemScripts = new();
-    public KeyValuePair<ItemScriptableObject, int> item;
+    [NonSerialized] public KeyValuePair<ItemScriptableObject, int> item;
     private PlayerInventory inventory;
     private Rigidbody rb;
     private void Start()
     {
         rb = GetComponent<Rigidbody>();
-        inventory = FindAnyObjectByType<PlayerInventory>();
+        inventory = VitalComponents.Get<PlayerInventory>();
         if(presetItem != null)
         {
             item = new KeyValuePair<ItemScriptableObject, int>(presetItem, presetCount);

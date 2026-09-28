@@ -14,11 +14,16 @@ public class PlayerController : MonoBehaviour
     [SerializeField] Collider[] bodyColliders;
     public bool isInUI;
     public Rigidbody rb;
+
+    private void Awake()
+    {
+        VitalComponents.Register(this);
+        rb = GetComponent<Rigidbody>();
+    }
     void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
-        rb = GetComponent<Rigidbody>();
 
         foreach (Rigidbody b in body)
         {
@@ -30,6 +35,7 @@ public class PlayerController : MonoBehaviour
         {
             collider.enabled = false;
         }
+
     }
 
     void Update()
