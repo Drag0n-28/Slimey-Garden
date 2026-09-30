@@ -1,24 +1,27 @@
-using System.Collections;
-using UnityEngine;
-
-public class IngameTime : MonoBehaviour
+namespace SlimeyGarden.Utilities
 {
-    public float time;
-    private void Awake()
-    {
-        VitalComponents.Register(this);
-    }
-    private void Start()
-    {
-        StartCoroutine(nameof(TimeCount));
-    }
+    using System.Collections;
+    using UnityEngine;
 
-    IEnumerator TimeCount()
+    public class IngameTime : MonoBehaviour
     {
-        while (true)
+        public float time;
+        private void Awake()
         {
-            time += Time.deltaTime;
-            yield return new WaitForEndOfFrame();
+            VitalComponents.Register(this);
+        }
+        private void Start()
+        {
+            StartCoroutine(nameof(TimeCount));
+        }
+
+        IEnumerator TimeCount()
+        {
+            while (true)
+            {
+                time += Time.deltaTime;
+                yield return new WaitForEndOfFrame();
+            }
         }
     }
 }

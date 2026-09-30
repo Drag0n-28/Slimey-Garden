@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.RenderPipelines.HighDefinition.Runtime::UnityEngine.Rendering.HighDefinition.DiffusionProfileSettings
   m_Version: 2
   profile:
-    scatteringDistance: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-    scatteringDistanceMultiplier: 1
+    scatteringDistance: {r: 1, g: 1, b: 1, a: 1}
+    scatteringDistanceMultiplier: 27.7
     transmissionTint: {r: 1, g: 1, b: 1, a: 1}
     texturingMode: 0
     smoothnessMultipliers: {x: 1, y: 1}

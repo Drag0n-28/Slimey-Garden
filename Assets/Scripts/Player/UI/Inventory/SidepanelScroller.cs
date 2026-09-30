@@ -1,31 +1,35 @@
-using UnityEngine;
-using System.Collections.Generic;
-public class SidepanelScroller : MonoBehaviour
+namespace SlimeyGarden.Player.UI
 {
-    [SerializeField] List<RectTransform> panelAnchors = new();
-    [SerializeField] RectTransform scroll;
-    public int currentPanelIndex;
-    [SerializeField] float interpolationSpeed;
-
-    public void ChangePanel(int index)
+    using UnityEngine;
+    using System.Collections.Generic;
+    public class SidepanelScroller : MonoBehaviour
     {
-        StopAllCoroutines();
-        currentPanelIndex = index;
-        StartCoroutine(nameof(ScrollFade));
-    }
+        [SerializeField] List<RectTransform> panelAnchors = new();
+        [SerializeField] RectTransform scroll;
+        public int currentPanelIndex;
+        [SerializeField] float interpolationSpeed;
 
-    public System.Collections.IEnumerator ScrollFade()
-    {
-        float distance = (scroll.anchoredPosition - panelAnchors[currentPanelIndex].anchoredPosition).magnitude;
-        while (distance > 0.3f)
+        public void ChangePanel(int index)
         {
-            scroll.anchoredPosition = Vector2.Lerp(scroll.anchoredPosition, panelAnchors[currentPanelIndex].anchoredPosition, interpolationSpeed * Time.deltaTime);
-            distance = (scroll.anchoredPosition - panelAnchors[currentPanelIndex].anchoredPosition).magnitude;
-            if(distance <= 0.3f)
+            StopAllCoroutines();
+            currentPanelIndex = index;
+            StartCoroutine(nameof(ScrollFade));
+        }
+
+        public System.Collections.IEnumerator ScrollFade()
+        {
+            float distance = (scroll.anchoredPosition - panelAnchors[currentPanelIndex].anchoredPosition).magnitude;
+            while (distance > 0.3f)
             {
-                yield break;
+                scroll.anchoredPosition = Vector2.Lerp(scroll.anchoredPosition, panelAnchors[currentPanelIndex].anchoredPosition, interpolationSpeed * Time.deltaTime);
+                distance = (scroll.anchoredPosition - panelAnchors[currentPanelIndex].anchoredPosition).magnitude;
+                if (distance <= 0.3f)
+                {
+                    yield break;
+                }
+                yield return new WaitForEndOfFrame();
             }
-            yield return new WaitForEndOfFrame();
         }
     }
+
 }

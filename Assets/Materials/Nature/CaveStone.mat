@@ -220,6 +220,7 @@ Material:
     - _DisplacementLockObjectScale: 1
     - _DisplacementLockTilingScale: 1
     - _DisplacementMode: 0
+    - _DotDistance: 8.59
     - _DotScale: 561.5
     - _Dot_Density: 270.2
     - _DoubleSidedEnable: 0
@@ -227,7 +228,7 @@ Material:
     - _DoubleSidedNormalMode: 1
     - _DstBlend: 0
     - _DstBlend2: 0
-    - _EmissionStrength: 15.23
+    - _EmissionStrength: 15.74
     - _EmissiveColorMode: 1
     - _EmissiveExposureWeight: 1
     - _EmissiveIntensity: 1

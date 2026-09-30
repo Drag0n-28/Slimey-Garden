@@ -1,6 +1,9 @@
-using UnityEngine;
-
-public abstract class Interactable : MonoBehaviour
+namespace SlimeyGarden.Player
 {
-    public abstract void Interact();
+    using UnityEngine;
+
+    public abstract class Interactable : MonoBehaviour
+    {
+        public abstract void Interact();
+    }
 }

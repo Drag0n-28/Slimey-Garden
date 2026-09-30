@@ -1,30 +1,35 @@
-using UnityEngine;
-public enum SocketType
+namespace SlimeyGarden.Player.UI.Inventory
 {
-    None,
-    Equipment,
-    Workbench
-}
-public class SlotSocket : MonoBehaviour
-{
-
-    public StorageSlot currentSlot;
-    [SerializeField] GameObject emptyUIElement;
-    public ItemType itemType;
-    public SocketType socketType;
-
-    public bool TrySetSlot(StorageSlot slot)
+    using SlimeyGarden.Player.Inventory;
+    using UnityEngine;
+    public enum SocketType
     {
-        if(slot != null)
-        {
-            if (currentSlot == null)
-            {
-                slot.Release(this, 7);
-                currentSlot = slot;
-                slot.currentSocket = this;
-                return true;
-            }
-        }
-        return false;
+        None,
+        Equipment,
+        Workbench
     }
+    public class SlotSocket : MonoBehaviour
+    {
+
+        public StorageSlot currentSlot;
+        [SerializeField] GameObject emptyUIElement;
+        public ItemType itemType;
+        public SocketType socketType;
+
+        public bool TrySetSlot(StorageSlot slot)
+        {
+            if (slot != null)
+            {
+                if (currentSlot == null)
+                {
+                    slot.Release(this, 7);
+                    currentSlot = slot;
+                    slot.currentSocket = this;
+                    return true;
+                }
+            }
+            return false;
+        }
+    }
+
 }

@@ -1,81 +1,87 @@
-using System.Collections.Generic;
-using TMPro;
-using UnityEngine;
-
-public class PlayerStorage : MonoBehaviour
+namespace SlimeyGarden.Player.Inventory
 {
-    public ItemContainer currentContainer;
-    [SerializeField] GameObject slotPrefab;
-    public RectTransform slotList;
-    public List<StorageSlot> slots = new();
-    public GameObject noSelectedText;
-    [SerializeField] TMP_InputField storageName;
-    [SerializeField] TMP_Text storageNameText;
+    using SlimeyGarden.Player.UI.Inventory;
+    using SlimeyGarden.Utilities;
+    using System.Collections.Generic;
+    using TMPro;
+    using UnityEngine;
 
-    private void Awake()
+    public class PlayerStorage : MonoBehaviour
     {
-        VitalComponents.Register(this);
-    }
-    public StorageSlot CreateStorageSlot(KeyValuePair<ItemScriptableObject, int> item)
-    {
-        StorageSlot slot = Instantiate(slotPrefab, slotList).GetComponent<StorageSlot>();
-        slots.Add(slot);
-        slot.SetItem(item);
-        slot.isInContainer = true;
-        return slot;
-    }
+        public ItemContainer currentContainer;
+        [SerializeField] GameObject slotPrefab;
+        public RectTransform slotList;
+        public List<StorageSlot> slots = new();
+        public GameObject noSelectedText;
+        [SerializeField] TMP_InputField storageName;
+        [SerializeField] TMP_Text storageNameText;
 
-    public void RemoveFromStorage(StorageSlot slot)
-    {
-        slots.Remove(slot);
-    }
-
-    public void SelectContainer(ItemContainer container)
-    {
-        if(currentContainer != null)
+        private void Awake()
         {
-            currentContainer.RewriteStorage();
+            VitalComponents.Register(this);
         }
-        currentContainer = container;
-        UpdateStorageList();
-    }
-
-    public void UpdateStorageList()
-    {
-        foreach (StorageSlot slot in slots)
+        public StorageSlot CreateStorageSlot(KeyValuePair<ItemScriptableObject, int> item)
         {
-            if(slot != null)
+            StorageSlot slot = Instantiate(slotPrefab, slotList).GetComponent<StorageSlot>();
+            slots.Add(slot);
+            slot.SetItem(item);
+            slot.isInContainer = true;
+            return slot;
+        }
+
+        public void RemoveFromStorage(StorageSlot slot)
+        {
+            slots.Remove(slot);
+        }
+
+        public void SelectContainer(ItemContainer container)
+        {
+            if (currentContainer != null)
             {
-                Destroy(slot.gameObject);
+                currentContainer.RewriteStorage();
+            }
+            currentContainer = container;
+            UpdateStorageList();
+        }
+
+        public void UpdateStorageList()
+        {
+            foreach (StorageSlot slot in slots)
+            {
+                if (slot != null)
+                {
+                    Destroy(slot.gameObject);
+                }
+            }
+            slots.Clear();
+
+            if (currentContainer != null)
+            {
+                storageName.gameObject.SetActive(true);
+                storageName.text = currentContainer.storageName;
+                slotList.gameObject.SetActive(true);
+                noSelectedText.SetActive(false);
+
+                foreach (KeyValuePair<ItemScriptableObject, int> item in currentContainer.storage.items)
+                {
+                    CreateStorageSlot(item);
+                }
+            }
+            else
+            {
+                slotList.gameObject.SetActive(false);
+                noSelectedText.SetActive(true);
+                storageName.gameObject.SetActive(false);
             }
         }
-        slots.Clear();
 
-        if (currentContainer != null)
+        public void ChangeStorageName()
         {
-            storageName.gameObject.SetActive(true);
-            storageName.text = currentContainer.storageName;
-            slotList.gameObject.SetActive(true);
-            noSelectedText.SetActive(false);
-
-            foreach (KeyValuePair<ItemScriptableObject, int> item in currentContainer.storage.items)
+            if (storageName.text != "")
             {
-                CreateStorageSlot(item);
+                currentContainer.storageName = storageNameText.text;
             }
         }
-        else
-        {
-            slotList.gameObject.SetActive(false);
-            noSelectedText.SetActive(true);
-            storageName.gameObject.SetActive(false);
-        }
     }
 
-    public void ChangeStorageName()
-    {
-        if(storageName.text != "")
-        {
-            currentContainer.storageName = storageNameText.text;
-        }
-    }
 }

@@ -1,6 +1,9 @@
-using UnityEngine;
-
-public interface IDamagable
+namespace SlimeyGarden.Utilities
 {
-    public void OnDamage(float count, GameObject agressor) { }
+    using UnityEngine;
+
+    public interface IDamagable
+    {
+        public void OnDamage(float count, GameObject agressor) { }
+    }
 }

@@ -1,21 +1,25 @@
-using TMPro;
-using UnityEngine;
-using UnityEngine.UIElements;
-
-public class TranslatableText : MonoBehaviour
+namespace SlimeyGarden.Player.UI.Translation
 {
-    private TMP_Text text;
-    private string key;
+    using TMPro;
+    using UnityEngine;
+    using UnityEngine.UIElements;
 
-    private void Start()
+    public class TranslatableText : MonoBehaviour
     {
-        text = GetComponent<TMP_Text>();
-        key = text.text;
-        Translate();
+        private TMP_Text text;
+        private string key;
+
+        private void Start()
+        {
+            text = GetComponent<TMP_Text>();
+            key = text.text;
+            Translate();
+        }
+
+        public void Translate()
+        {
+            text.text = TranslationDatabase.languages[(TranslationDatabase.currentLanguage, key)];
+        }
     }
 
-    public void Translate()
-    {
-        text.text = TranslationDatabase.languages[(TranslationDatabase.currentLanguage, key)];
-    }
 }

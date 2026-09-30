@@ -1,12 +1,15 @@
-using UnityEngine;
-
-public enum ObjectFlagEnum
+namespace SlimeyGarden.Utilities
 {
-    SlimeDangerous,
-    SlimeExplorable
-}
+    using UnityEngine;
 
-public class ObjectFlags : MonoBehaviour
-{
-    public ObjectFlagEnum[] flags;
+    public enum ObjectFlagEnum
+    {
+        SlimeDangerous,
+        SlimeExplorable
+    }
+
+    public class ObjectFlags : MonoBehaviour
+    {
+        public ObjectFlagEnum[] flags;
+    }
 }

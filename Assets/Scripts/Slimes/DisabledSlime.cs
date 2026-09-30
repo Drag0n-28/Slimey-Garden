@@ -1,7 +1,11 @@
-using UnityEngine;
-
-public class DisabledSlime : MonoBehaviour
+namespace SlimeyGarden.Slimes.Utilities
 {
-    public bool canEnable;
-    public GameObject slime;
+    using UnityEngine;
+
+    public class DisabledSlime : MonoBehaviour
+    {
+        public bool canEnable;
+        public GameObject slime;
+    }
+
 }

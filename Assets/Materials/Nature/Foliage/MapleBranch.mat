@@ -24,7 +24,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: MapleBranch
-  m_Shader: {fileID: -6465566751694194690, guid: 9a1a62cb10d21f349a891edc1e5021dd, type: 3}
+  m_Shader: {fileID: -6465566751694194690, guid: 152ad7b73b0969c4689b0fbf2a439808, type: 3}
   m_Parent: {fileID: 2100000, guid: ef19362f306ea4f4aa8491e953e16735, type: 2}
   m_ModifiedSerializedProperties: 8
   m_ValidKeywords:

@@ -1,3 +1,5 @@
+using SlimeyGarden.Player.Inventory;
+using SlimeyGarden.Player.UI.Inventory;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;

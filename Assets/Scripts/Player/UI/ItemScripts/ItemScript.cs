@@ -1,30 +1,34 @@
-using UnityEngine;
-public class UseContext
+namespace SlimeyGarden.Player.Inventory.Item
 {
-    public GameObject useObject;
-    public RaycastHit hit;
-    public PlayerController player;
-    public UseContext(GameObject _useObject, RaycastHit _hit, PlayerController controller)
+    using UnityEngine;
+    public class UseContext
     {
-        useObject = _useObject;
-        hit = _hit;
-        player = controller;
+        public GameObject useObject;
+        public RaycastHit hit;
+        public PlayerController player;
+        public UseContext(GameObject _useObject, RaycastHit _hit, PlayerController controller)
+        {
+            useObject = _useObject;
+            hit = _hit;
+            player = controller;
+        }
     }
-}
-public abstract class ItemScript : MonoBehaviour
-{
-    public bool isDroped;
-    public abstract void OnPrimaryUse(UseContext context);
+    public abstract class ItemScript : MonoBehaviour
+    {
+        public bool isDroped;
+        public abstract void OnPrimaryUse(UseContext context);
 
-    public abstract void OnSecondaryUse(UseContext context);
-    
-    public virtual void OnDrop()
-    {
-        isDroped = true;
+        public abstract void OnSecondaryUse(UseContext context);
+
+        public virtual void OnDrop()
+        {
+            isDroped = true;
+        }
+
+        public virtual void OnPickup()
+        {
+            isDroped = false;
+        }
     }
 
-    public virtual void OnPickup()
-    {
-        isDroped = false;
-    }
 }

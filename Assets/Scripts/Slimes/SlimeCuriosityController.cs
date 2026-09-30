@@ -1,44 +1,49 @@
-using System.Collections.Generic;
-using UnityEngine;
-
-public class SlimeCuriosityController : MonoBehaviour
+namespace SlimeyGarden.Slimes.Utilities
 {
-    [SerializeField] Slime slime;
-    [SerializeField] PlayerController player;
-    [SerializeField] Dictionary<GameObject, ExploredObjectState> exploredObjects;
-    private void Start()
+    using SlimeyGarden.Player;
+    using SlimeyGarden.Utilities;
+    using System.Collections.Generic;
+    using UnityEngine;
+
+    public class SlimeCuriosityController : MonoBehaviour
     {
-        slime = GetComponentInParent<Slime>();
-        player = slime.player;
-        exploredObjects = slime.exploredObjects;
-    }
-    private void OnTriggerEnter(Collider other)
-    {
-        if (exploredObjects.ContainsKey(other.gameObject))
+        [SerializeField] Slime slime;
+        [SerializeField] PlayerController player;
+        [SerializeField] Dictionary<GameObject, ExploredObjectState> exploredObjects;
+        private void Start()
         {
-            if (exploredObjects[other.gameObject] == ExploredObjectState.Dangerous)
-            {
-                slime.SetScare(other.gameObject, 2);
-            }
-            return;
+            slime = GetComponentInParent<Slime>();
+            player = slime.player;
+            exploredObjects = slime.exploredObjects;
         }
-        if (other.gameObject == player.gameObject && slime.currentEmotion != SlimeEmotions.Scared)
+        private void OnTriggerEnter(Collider other)
         {
-            slime.SetCuriosity(other.gameObject);
-            return;
-        }
-        if (other.TryGetComponent(out ObjectFlags flag))
-        {
-            foreach (ObjectFlagEnum _flag in flag.flags)
+            if (exploredObjects.ContainsKey(other.gameObject))
             {
-                if (_flag == ObjectFlagEnum.SlimeDangerous)
+                if (exploredObjects[other.gameObject] == ExploredObjectState.Dangerous)
                 {
-                    slime.SetScare(flag.gameObject, 2);
-                    return;
+                    slime.SetScare(other.gameObject, 2);
                 }
-                else if (_flag == ObjectFlagEnum.SlimeExplorable && slime.currentEmotion != SlimeEmotions.Scared)
+                return;
+            }
+            if (other.gameObject == player.gameObject && slime.currentEmotion != SlimeEmotions.Scared)
+            {
+                slime.SetCuriosity(other.gameObject);
+                return;
+            }
+            if (other.TryGetComponent(out ObjectFlags flag))
+            {
+                foreach (ObjectFlagEnum _flag in flag.flags)
                 {
-                    slime.SetCuriosity(other.gameObject);
+                    if (_flag == ObjectFlagEnum.SlimeDangerous)
+                    {
+                        slime.SetScare(flag.gameObject, 2);
+                        return;
+                    }
+                    else if (_flag == ObjectFlagEnum.SlimeExplorable && slime.currentEmotion != SlimeEmotions.Scared)
+                    {
+                        slime.SetCuriosity(other.gameObject);
+                    }
                 }
             }
         }

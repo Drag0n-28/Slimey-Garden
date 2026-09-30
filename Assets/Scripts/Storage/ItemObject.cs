@@ -1,48 +1,53 @@
-using System;
-using System.Collections.Generic;
-using UnityEngine;
-
-
-
-public class ItemObject : Interactable
+namespace SlimeyGarden.Player.Inventory
 {
-    [SerializeField] ItemScriptableObject presetItem;
-    [SerializeField] int presetCount;
-    public List<ItemScript> itemScripts = new();
-    [NonSerialized] public KeyValuePair<ItemScriptableObject, int> item;
-    private PlayerInventory inventory;
-    private Rigidbody rb;
-    private void Start()
+    using SlimeyGarden.Player;
+    using SlimeyGarden.Player.Inventory.Item;
+    using SlimeyGarden.Utilities;
+    using System;
+    using System.Collections.Generic;
+    using UnityEngine;
+
+
+    public class ItemObject : Interactable
     {
-        rb = GetComponent<Rigidbody>();
-        inventory = VitalComponents.Get<PlayerInventory>();
-        if(presetItem != null)
+        [SerializeField] ItemScriptableObject presetItem;
+        [SerializeField] int presetCount;
+        public List<ItemScript> itemScripts = new();
+        [NonSerialized] public KeyValuePair<ItemScriptableObject, int> item;
+        private PlayerInventory inventory;
+        private Rigidbody rb;
+        private void Start()
         {
-            item = new KeyValuePair<ItemScriptableObject, int>(presetItem, presetCount);
+            rb = GetComponent<Rigidbody>();
+            inventory = VitalComponents.Get<PlayerInventory>();
+            if (presetItem != null)
+            {
+                item = new KeyValuePair<ItemScriptableObject, int>(presetItem, presetCount);
+            }
         }
-    }
-    public void Initialize(KeyValuePair<ItemScriptableObject, int> item)
-    {
-        rb = GetComponent<Rigidbody>();
-        inventory = FindAnyObjectByType<PlayerInventory>();
-        this.item = item;
-    }
-
-    override public void Interact()
-    {
-        foreach(var scripts in itemScripts)
+        public void Initialize(KeyValuePair<ItemScriptableObject, int> item)
         {
-            scripts.OnPickup();
+            rb = GetComponent<Rigidbody>();
+            inventory = FindAnyObjectByType<PlayerInventory>();
+            this.item = item;
         }
 
-        inventory.AddItem(item, GetComponents<ItemScript>(), item.Key.canStack);
+        override public void Interact()
+        {
+            foreach (var scripts in itemScripts)
+            {
+                scripts.OnPickup();
+            }
 
-        Destroy(gameObject);
-    }
+            inventory.AddItem(item, GetComponents<ItemScript>(), item.Key.canStack);
 
-    public int AddItem(int count)
-    {
-        item = new(item.Key, item.Value + count);
-        return item.Value;
+            Destroy(gameObject);
+        }
+
+        public int AddItem(int count)
+        {
+            item = new(item.Key, item.Value + count);
+            return item.Value;
+        }
     }
 }

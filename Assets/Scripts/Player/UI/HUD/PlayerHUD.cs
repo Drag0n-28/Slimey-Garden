@@ -1,4 +1,7 @@
+using SlimeyGarden.Player;
+using SlimeyGarden.Utilities;
 using UnityEngine;
+using UnityEngine.Diagnostics;
 using UnityEngine.UI;
 
 public class PlayerHUD : MonoBehaviour

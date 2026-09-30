@@ -1,62 +1,68 @@
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.UIElements;
-
-public class ItemContainer : Interactable
+namespace SlimeyGarden.Player.Inventory
 {
-    public Storage storage;
-    public List<ItemScriptableObject> presetItems = new();
-    public List<int> presetCounts = new();
-    public string storageName;
-    public int storageID;
-    public PlayerStorage playerStorage;
-    private PlayerUI playerUI;
-    private SidepanelScroller scroller;
+    using SlimeyGarden.Player;
+    using SlimeyGarden.Player.UI;
+    using SlimeyGarden.Utilities;
+    using System.Collections.Generic;
+    using UnityEngine;
+    using UnityEngine.UIElements;
 
-    private void Start()
+    public class ItemContainer : Interactable
     {
-        if (!StorageManager.storageDictionary.ContainsKey(storageName))
+        public Storage storage;
+        public List<ItemScriptableObject> presetItems = new();
+        public List<int> presetCounts = new();
+        public string storageName;
+        public int storageID;
+        public PlayerStorage playerStorage;
+        private PlayerUI playerUI;
+        private SidepanelScroller scroller;
+
+        private void Start()
         {
-            while (StorageManager.storageDictionary.ContainsKey(storageID.ToString()))
+            if (!StorageManager.storageDictionary.ContainsKey(storageName))
             {
-                storageID++;
+                while (StorageManager.storageDictionary.ContainsKey(storageID.ToString()))
+                {
+                    storageID++;
+                }
+                storage = new Storage();
+                StorageManager.storageDictionary.Add(storageID.ToString(), storage);
             }
-            storage = new Storage();
-            StorageManager.storageDictionary.Add(storageID.ToString(), storage);
+            else
+            {
+                storage = StorageManager.storageDictionary[storageID.ToString()];
+            }
+            scroller = FindAnyObjectByType<SidepanelScroller>();
+            playerUI = FindAnyObjectByType<PlayerUI>();
+            playerStorage = VitalComponents.Get<PlayerStorage>();
         }
-        else
+        public override void Interact()
         {
-            storage = StorageManager.storageDictionary[storageID.ToString()];
+            scroller.ChangePanel(1);
+            playerStorage.SelectContainer(this);
+            playerUI.Toggle();
         }
-        scroller = FindAnyObjectByType<SidepanelScroller>();
-        playerUI = FindAnyObjectByType<PlayerUI>();
-        playerStorage = VitalComponents.Get<PlayerStorage>();
-    }
-    public override void Interact()
-    {
-        scroller.ChangePanel(1);
-        playerStorage.SelectContainer(this);
-        playerUI.Toggle();
-    }
 
-    public void RewriteStorage()
-    {
-        storage.items.Clear();
-        foreach(var slot in playerStorage.slots)
+        public void RewriteStorage()
         {
-            storage.AddItem(slot.currentItem);
+            storage.items.Clear();
+            foreach (var slot in playerStorage.slots)
+            {
+                storage.AddItem(slot.currentItem);
+            }
         }
-    }
 
 
 
-    public void OnTriggerExit(Collider other)
-    {
-        if (other.CompareTag("Player"))
+        public void OnTriggerExit(Collider other)
         {
-            RewriteStorage();
-            playerStorage.currentContainer = null;
-            playerStorage.SelectContainer(null);
+            if (other.CompareTag("Player"))
+            {
+                RewriteStorage();
+                playerStorage.currentContainer = null;
+                playerStorage.SelectContainer(null);
+            }
         }
     }
 }

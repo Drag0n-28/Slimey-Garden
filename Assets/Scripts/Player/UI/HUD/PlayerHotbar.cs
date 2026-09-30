@@ -1,3 +1,8 @@
+using SlimeyGarden.Player;
+using SlimeyGarden.Player.Inventory;
+using SlimeyGarden.Player.Inventory.Item;
+using SlimeyGarden.Player.UI.Inventory;
+using SlimeyGarden.Utilities;
 using UnityEngine;
 
 public class PlayerHotbar : MonoBehaviour
