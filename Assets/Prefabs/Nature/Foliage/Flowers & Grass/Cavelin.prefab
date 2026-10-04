@@ -16,7 +16,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &3800912614597117761
 Transform:
@@ -89,7 +89,7 @@ Light:
   m_BounceIntensity: 1
   m_ColorTemperature: 6570
   m_UseColorTemperature: 1
-  m_BoundingSphereOverride: {x: 2.1e-44, y: 1.19e-43, z: 3e-45, w: 1e-45}
+  m_BoundingSphereOverride: {x: 1.8e-44, y: 3.2e-43, z: 3e-45, w: 1e-45}
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ForceVisible: 0
@@ -255,7 +255,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &2575917273153946752
 Transform:
@@ -432,7 +432,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &6291423310318180723
 Transform:
@@ -505,7 +505,7 @@ Light:
   m_BounceIntensity: 0
   m_ColorTemperature: 6570
   m_UseColorTemperature: 1
-  m_BoundingSphereOverride: {x: 2.1e-44, y: 1.19e-43, z: 3e-45, w: 1e-45}
+  m_BoundingSphereOverride: {x: 1.8e-44, y: 3.2e-43, z: 3e-45, w: 1e-45}
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ForceVisible: 0
@@ -665,59 +665,75 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 14fa769415dffcd42a7c4a03976d8a12, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.4229721
+      value: 0.69
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 14fa769415dffcd42a7c4a03976d8a12, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.4229721
+      value: 0.69
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 14fa769415dffcd42a7c4a03976d8a12, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.4229723
+      value: 0.69
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 14fa769415dffcd42a7c4a03976d8a12, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 98.478485
+      value: -240.64
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 14fa769415dffcd42a7c4a03976d8a12, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 239.31656
+      value: 40.81274
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 14fa769415dffcd42a7c4a03976d8a12, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 20.913605
+      value: 179.86
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 14fa769415dffcd42a7c4a03976d8a12, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.3915842
+      value: 0.67384505
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 14fa769415dffcd42a7c4a03976d8a12, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: -0.45882705
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 14fa769415dffcd42a7c4a03976d8a12, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: -0.57810336
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 14fa769415dffcd42a7c4a03976d8a12, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.9201423
+      value: 0.03474412
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 14fa769415dffcd42a7c4a03976d8a12, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
+      value: -35.323
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 14fa769415dffcd42a7c4a03976d8a12, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: -96.294
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 14fa769415dffcd42a7c4a03976d8a12, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 133.894
+      value: 45.039
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 14fa769415dffcd42a7c4a03976d8a12, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8593766261075558557, guid: 14fa769415dffcd42a7c4a03976d8a12, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: -6510252150843245600, guid: 14fa769415dffcd42a7c4a03976d8a12, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 14fa769415dffcd42a7c4a03976d8a12, type: 3}
       propertyPath: m_Name
       value: Cavelin
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 14fa769415dffcd42a7c4a03976d8a12, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 5846986748643833332, guid: 14fa769415dffcd42a7c4a03976d8a12, type: 3}
       propertyPath: m_LocalRotation.w

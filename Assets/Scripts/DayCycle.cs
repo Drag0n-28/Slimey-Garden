@@ -34,7 +34,7 @@ namespace SlimeyGarden.Nature
         private Light sun;
         private Light moon;
         public float timeSpeed;
-        private HDRenderPipeline hdrp;
+        public bool canUpdateSky;
         [SerializeField, Tooltip("Определяет интервал между обновлениями неба в игровых минутах")] int skyUpdateDelay = 3;
         public static event Action SkipDayEvent;
         public static event Action ReflectionProbesUpdate;
@@ -47,18 +47,10 @@ namespace SlimeyGarden.Nature
 
         void Update()
         {
-            float currentShift = 0;
-            if (time.totalMinutes % skyUpdateDelay == 0)
+            if (time.totalMinutes % skyUpdateDelay == 0 && canUpdateSky)
             {
-                hdrp = RenderPipelineManager.currentPipeline as HDRenderPipeline;
-                hdrp?.RequestSkyEnvironmentUpdate();
                 ReflectionProbesUpdate.Invoke();
             }
-            try
-            {
-                currentShift = Mathf.Abs(transform.eulerAngles.y / 360);
-            }
-            catch (DivideByZeroException) { }
             time.totalMinutes = time.hours * 60 + time.minutes;
 
             time.minutes += timeSpeed * Time.deltaTime;
