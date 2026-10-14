@@ -5,25 +5,19 @@ namespace SlimeyGarden.Player.Settings
     using System.IO;
     using System.Text.Json;
     using TMPro;
-    using Unity.VisualScripting;
     using UnityEngine;
     using UnityEngine.UI;
 
     public class Settings : MonoBehaviour
     {
-        public  string savingPath;
-        public  string fileName = "settings.json";
+        public string savingPath;
+        public string fileName = "settings.json";
         [NonSerialized] public Dictionary<string, object> options = new();
-        [SerializeField] Dictionary<string, SettingElementValueSet> elements = new();
-        private JsonSerializerOptions jsonSerializerOptions = new() { IncludeFields = true};
-        private  string filePath;
+        [SerializeField] Dictionary<string, SettingElementValueSet> elements;
+        private string filePath;
 
         private void Start()
         {
-            foreach(var element in elements)
-            {
-                options.Add(element.Key, null);
-            }
             savingPath = Application.persistentDataPath;
             // Settings load
             string fileContent = "{}";
@@ -31,43 +25,36 @@ namespace SlimeyGarden.Player.Settings
             if (File.Exists(filePath))
             {
                 fileContent = File.ReadAllText(filePath);
-                Dictionary<string, JsonElement> savedOptions = JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(fileContent, jsonSerializerOptions);
-
-                foreach(var pair in savedOptions)
+                Dictionary<string, object> savedOptions = JsonSerializer.Deserialize<Dictionary<string, object>>(fileContent);
+                print(savedOptions.ToString());
+                foreach (var pair in savedOptions)
                 {
-                    switch (pair.Value.ValueKind)
+                    if (pair.Value != null)
                     {
-                        case JsonValueKind.String:
-                            string stringValue = pair.Value.GetString()!;
-                            elements[pair.Key].TrySafeSet(stringValue);
-                            if(stringValue != null) options[pair.Key] = stringValue;
-                            else options[pair.Key] = "";
-                            break;
+                        switch (pair.Value.GetType().Name)
+                        {
+                            case "String":
+                                string stringValue = (string)pair.Value;
+                                elements[pair.Key].TrySafeSet(stringValue);
+                                if (stringValue != null) options[pair.Key] = stringValue;
+                                else options[pair.Key] = "";
+                                break;
 
-                        case JsonValueKind.Number:
-                            if(pair.Value.TryGetInt32(out int intValue))
-                            {
-                                elements[pair.Key].TrySafeSet(intValue);
-                                options[pair.Key] = intValue;
-                            }
-                            else if(pair.Value.TryGetSingle(out float floatValue))
-                            {
-                                elements[pair.Key].TrySafeSet(floatValue);
-                                options[pair.Key] = floatValue;
-                            }
-                            break;
+                            case "Int32":
 
-                        case JsonValueKind.False:
-                            bool falseValue = pair.Value.GetBoolean();
-                            elements[pair.Key].TrySafeSet(falseValue);
-                            options[pair.Key] = falseValue;
-                            break;
+                                elements[pair.Key].TrySafeSet(pair.Value);
+                                options[pair.Key] = pair.Value;
+                                break;
+                            case "Single":
+                                elements[pair.Key].TrySafeSet(pair.Value);
+                                options[pair.Key] = pair.Value;
+                                break;
 
-                        case JsonValueKind.True:
-                            bool trueValue = pair.Value.GetBoolean();
-                            elements[pair.Key].TrySafeSet(trueValue);
-                            options[pair.Key] = trueValue;
-                            break;
+                            case "Boolean":
+                                elements[pair.Key].TrySafeSet(pair.Value);
+                                options[pair.Key] = pair.Value;
+                                break;
+                        }
                     }
                 }
 
@@ -81,13 +68,15 @@ namespace SlimeyGarden.Player.Settings
 
         public void ApplySettings()
         {
-            
+
 
             SaveSettings();
         }
 
-        public  void SaveSettings()
+        public void SaveSettings()
         {
+            
+            options.Clear();
             foreach (var element in elements)
             {
                 switch (element.Value.mode)
@@ -95,39 +84,39 @@ namespace SlimeyGarden.Player.Settings
                     case SettingElementValueSet.Mode.Dropdown:
                         if (element.Value.settingElement is TMP_Dropdown D)
                         {
-                            options[element.Key] = D.value;
+                            options.Add(element.Key, D.value);
                         }
                         break;
                     case SettingElementValueSet.Mode.InputField:
                         if (element.Value.settingElement is TMP_InputField I)
                         {
-                            options[element.Key] = I.text;
+                            options.Add(element.Key, I.text);
                         }
                         break;
                     case SettingElementValueSet.Mode.Toggle:
                         if (element.Value.settingElement is Toggle T)
                         {
-                            options[element.Key] = T.isOn;
+                            options.Add(element.Key, T.isOn);
                         }
                         break;
                     case SettingElementValueSet.Mode.Slider:
                         if (element.Value.settingElement is Slider S)
                         {
-                            options[element.Key] = S.value;
+                            options.Add(element.Key, S.value);
                         }
                         break;
                 }
             }
+            Debug.Log($"Options count: {elements.Count}");
 
-            Debug.Log($"Options count: {options.Count}");
-
-            foreach (var pair in options)
+            foreach (var pair in elements)
             {
                 Debug.Log($"{pair.Key} = {pair.Value}");
             }
 
-            string json = JsonSerializer.Serialize(options, jsonSerializerOptions);
+            string json = JsonSerializer.Serialize(options);
             Debug.Log(json);
+
             File.WriteAllText(filePath, json);
         }
     }
