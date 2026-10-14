@@ -1,6 +1,7 @@
 namespace SlimeyGarden.Player.UI
 {
     using SlimeyGarden.Utilities;
+    using System;
     using System.Collections.Generic;
     using System.Diagnostics.Contracts;
     using Unity.Cinemachine;
@@ -18,6 +19,7 @@ namespace SlimeyGarden.Player.UI
         private CinemachinePanTilt cinemachineCamera;
         private PlayerController controller;
         private PlayerHotbar hotbar;
+        [SerializeField] Dictionary<RectTransform, RectTransform> anchors = new();
 
         private void Start()
         {
@@ -25,6 +27,11 @@ namespace SlimeyGarden.Player.UI
             animator = GetComponent<Animator>();
             cinemachineCamera = FindAnyObjectByType<CinemachinePanTilt>();
             hotbar = FindAnyObjectByType<PlayerHotbar>();
+
+            foreach (var anchorPair in anchors)
+            {
+                anchorPair.Key.anchoredPosition = anchorPair.Value.anchoredPosition;
+            }
         }
         private void Update()
         {

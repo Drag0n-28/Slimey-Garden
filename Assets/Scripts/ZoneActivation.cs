@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
 
@@ -25,7 +26,10 @@ public class ZoneActivation : MonoBehaviour
     {
         foreach (GameObject obj in objects)
         {
-            obj.SetActive(state);
+            if (obj != null)
+            {
+                obj.SetActive(state);
+            }
             await Task.Yield();
         }
     }

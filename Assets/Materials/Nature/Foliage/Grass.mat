@@ -193,7 +193,7 @@ Material:
     - _DisplacementLockTilingScale: 1
     - _DisplacementMode: 0
     - _Distance: 0
-    - _DistanceMultipilier: 1.29
+    - _DistanceMultipilier: 0.87
     - _DoubleSidedEnable: 1
     - _DoubleSidedGIMode: 1
     - _DoubleSidedNormalMode: 0
@@ -274,7 +274,7 @@ Material:
     - _SurfaceType: 0
     - _TexWorldScale: 1
     - _TexWorldScaleEmissive: 1
-    - _Thickness: 1
+    - _Thickness: 1.67
     - _TransmissionEnable: 1
     - _TransmissionMask: 1
     - _TransparentBackfaceEnable: 0
@@ -289,9 +289,9 @@ Material:
     - _UVEmissive: 0
     - _UseEmissiveIntensity: 0
     - _UseShadowThreshold: 0
-    - _WindFrequency: 0.45
-    - _WindSpeed: 0.88
-    - _WindStrength: 0.15
+    - _WindFrequency: 0.18
+    - _WindSpeed: 0.41
+    - _WindStrength: 0.2
     - _ZTestDepthEqualForOpaque: 3
     - _ZTestGBuffer: 3
     - _ZTestTransparent: 4
@@ -299,7 +299,7 @@ Material:
     m_Colors:
     - _BaseColor: {r: 0.5518868, g: 1, b: 0.83803856, a: 1}
     - _CameraPosition: {r: 2289.2747, g: 111.84957, b: 1815.9126, a: 0}
-    - _Color: {r: 0, g: 1, b: 0.6812066, a: 1}
+    - _Color: {r: 0, g: 1, b: 0.8464829, a: 1}
     - _DiffusionProfileAsset: {r: -0.00000002060262, g: 7.3194675e-27, b: 69972056, a: -3.7115523e+9}
     - _Diffusion_Profile_Asset: {r: -8.571025e+22, g: -0.00000015784289, b: -7.2952374e-37, a: -2.5535267e+19}
     - _DoubleSidedConstants: {r: -1, g: -1, b: -1, a: 0}
@@ -310,14 +310,14 @@ Material:
     - _EmmisiveRemapping: {r: 0, g: 0, b: 0, a: 0}
     - _InvPrimScale: {r: 1, g: 1, b: 0, a: 0}
     - _IridescenceThicknessRemap: {r: 0, g: 1, b: 0, a: 0}
-    - _SecondColor: {r: 0.35075298, g: 0.7924528, b: 0.31772873, a: 1}
+    - _SecondColor: {r: 0.4053095, g: 1, b: 0.36320752, a: 1}
     - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
     - _ThicknessRemap: {r: 0, g: 1, b: 0, a: 0}
     - _TransmittanceColor: {r: 1, g: 1, b: 1, a: 1}
     - _UVDetailsMappingMask: {r: 1, g: 0, b: 0, a: 0}
     - _UVMappingMask: {r: 1, g: 0, b: 0, a: 0}
     - _UVMappingMaskEmissive: {r: 1, g: 0, b: 0, a: 0}
-    - _WindDirection: {r: 1, g: 0, b: 0, a: 0}
+    - _WindDirection: {r: 2.02, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &6651516258084192496

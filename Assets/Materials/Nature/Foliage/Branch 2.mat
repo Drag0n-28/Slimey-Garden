@@ -36,7 +36,7 @@ Material:
   m_InvalidKeywords:
   - _NORMALMAP_TANGENT_SPACE
   m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
+  m_EnableInstancingVariants: 1
   m_DoubleSidedGI: 1
   m_CustomRenderQueue: 2475
   stringTagMap:
@@ -284,7 +284,7 @@ Material:
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
-    - _Color: {r: 0.28155035, g: 0.5377358, b: 0.45940354, a: 1}
+    - _Color: {r: 0, g: 1, b: 0.6923077, a: 1}
     - _DiffusionProfileAsset: {r: -8.571025e+22, g: -0.00000015784289, b: -7.2952374e-37, a: -2.5535267e+19}
     - _Diffusion_Profile_Asset: {r: -8.571025e+22, g: -0.00000015784289, b: -7.2952374e-37, a: -2.5535267e+19}
     - _DoubleSidedConstants: {r: 1, g: 1, b: -1, a: 0}
@@ -293,7 +293,7 @@ Material:
     - _EmissiveColorLDR: {r: 0, g: 0, b: 0, a: 1}
     - _InvPrimScale: {r: 1, g: 1, b: 0, a: 0}
     - _IridescenceThicknessRemap: {r: 0, g: 1, b: 0, a: 0}
-    - _SecondColor: {r: 0, g: 0.9781743, b: 1, a: 1}
+    - _SecondColor: {r: 1, g: 1, b: 1, a: 1}
     - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
     - _ThicknessRemap: {r: 0, g: 1, b: 0, a: 0}
     - _TransmittanceColor: {r: 1, g: 1, b: 1, a: 1}

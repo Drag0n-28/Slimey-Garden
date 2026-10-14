@@ -15,7 +15,7 @@ MonoBehaviour:
   m_Version: 2
   profile:
     scatteringDistance: {r: 1, g: 1, b: 1, a: 1}
-    scatteringDistanceMultiplier: 229.5
+    scatteringDistanceMultiplier: 175.5
     transmissionTint: {r: 1, g: 1, b: 1, a: 1}
     texturingMode: 0
     smoothnessMultipliers: {x: 1, y: 1}

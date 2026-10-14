@@ -23,8 +23,11 @@ MonoBehaviour:
   m_OverrideGlobalSceneList: 1
   m_Scenes:
   - m_enabled: 1
+    m_path: Assets/Scenes/Main Menu.unity
+    m_guid: 16d6660e80328ab43a77244d3142c58e
+  - m_enabled: 1
     m_path: Assets/Scenes/MainScene.unity
-    m_guid: cc90e7dea74f3dd4a999b4d2f90e605b
+    m_guid: d7a4d3bb9b3deec488b36b4125dfaaf5
   m_HasScriptingDefines: 0
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:
@@ -41,7 +44,7 @@ MonoBehaviour:
     - line: '|   useOnDemandResources: 0'
     - line: '|   accelerometerFrequency: 60'
     - line: '|   companyName: Snowy'
-    - line: '|   productName: SlimeyGarden'
+    - line: '|   productName: Slimey Garden'
     - line: '|   defaultCursor: {instanceID: 0}'
     - line: '|   cursorHotspot: {x: 0, y: 0}'
     - line: '|   m_SplashScreenBackgroundColor: {r: 0.13725491, g: 0.12156863, b: 0.1254902, a: 1}'
@@ -559,7 +562,7 @@ MonoBehaviour:
     - line: '|     m_APIs: 10000000i'
     - line: '|     m_Automatic: 0'
     - line: '|   - m_BuildTarget: WindowsStandaloneSupport'
-    - line: '|     m_APIs: 1200000002000000i'
+    - line: '|     m_APIs: 02000000i'
     - line: '|     m_Automatic: 0'
     - line: '|   - m_BuildTarget: iOSSupport'
     - line: '|     m_APIs: 10000000i'

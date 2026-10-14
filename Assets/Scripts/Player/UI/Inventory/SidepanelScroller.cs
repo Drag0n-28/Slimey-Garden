@@ -4,11 +4,19 @@ namespace SlimeyGarden.Player.UI
     using System.Collections.Generic;
     public class SidepanelScroller : MonoBehaviour
     {
+        [SerializeField] Dictionary<RectTransform, RectTransform> anchors = new();
         [SerializeField] List<RectTransform> panelAnchors = new();
         [SerializeField] RectTransform scroll;
         public int currentPanelIndex;
         [SerializeField] float interpolationSpeed;
 
+        private void Start()
+        {
+            foreach(var anchorPair in anchors)
+            {
+                anchorPair.Key.anchoredPosition = anchorPair.Value.anchoredPosition;
+            }
+        }
         public void ChangePanel(int index)
         {
             StopAllCoroutines();
