@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class SettingElementValueSet : MonoBehaviour
+public class SettingEntry : MonoBehaviour
 {
     public enum Mode
     {
@@ -20,13 +20,21 @@ public class SettingElementValueSet : MonoBehaviour
     {
         switch (mode)
         {
-            case Mode.Slider: settingElement = GetComponent<Slider>();break;
+            case Mode.Slider:
+                settingElement = GetComponent<Slider>();
+                break;
 
-            case Mode.Dropdown: settingElement = GetComponent<TMP_Dropdown>(); break;
+            case Mode.Dropdown:
+                settingElement = GetComponent<TMP_Dropdown>();
+                break;
 
-            case Mode.Toggle: settingElement = GetComponent<Toggle>(); break;
+            case Mode.Toggle:
+                settingElement = GetComponent<Toggle>();
+                break;
 
-            case Mode.InputField: settingElement = GetComponent<TMP_InputField>(); break;
+            case Mode.InputField:
+                settingElement = GetComponent<TMP_InputField>();
+                break;
         }
     }
 
