@@ -83,13 +83,13 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 2
+  m_Lightmapping: 4
   m_LightShadowCasterMode: 2
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
   m_ColorTemperature: 6570
   m_UseColorTemperature: 1
-  m_BoundingSphereOverride: {x: 1.8e-44, y: 3.2e-43, z: 3e-45, w: 1e-45}
+  m_BoundingSphereOverride: {x: 2.1e-44, y: 1.99e-42, z: 3e-45, w: 1e-45}
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ForceVisible: 0
@@ -460,13 +460,13 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.36320752, g: 0.98610157, b: 1, a: 1}
-  m_Intensity: 992.9031
+  m_Intensity: 212.3462
   m_Range: 269.4087
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
-    m_Type: 0
+    m_Type: 1
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
@@ -499,13 +499,13 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 2
+  m_Lightmapping: 1
   m_LightShadowCasterMode: 2
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 0
   m_ColorTemperature: 6570
   m_UseColorTemperature: 1
-  m_BoundingSphereOverride: {x: 1.8e-44, y: 3.2e-43, z: 3e-45, w: 1e-45}
+  m_BoundingSphereOverride: {x: 1.047e-42, y: -1.255844e+26, z: 1.047e-42, w: -2.7777736e-29}
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ForceVisible: 0
@@ -725,7 +725,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -6510252150843245600, guid: 14fa769415dffcd42a7c4a03976d8a12, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 2147483647
+      value: 127
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 14fa769415dffcd42a7c4a03976d8a12, type: 3}
       propertyPath: m_Name
@@ -734,6 +734,14 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 14fa769415dffcd42a7c4a03976d8a12, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4899160456916172209, guid: 14fa769415dffcd42a7c4a03976d8a12, type: 3}
+      propertyPath: m_ReceiveGI
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4899160456916172209, guid: 14fa769415dffcd42a7c4a03976d8a12, type: 3}
+      propertyPath: m_StaticShadowCaster
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5846986748643833332, guid: 14fa769415dffcd42a7c4a03976d8a12, type: 3}
       propertyPath: m_LocalRotation.w
@@ -762,6 +770,14 @@ PrefabInstance:
     - target: {fileID: 5846986748643833332, guid: 14fa769415dffcd42a7c4a03976d8a12, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 5.073
+      objectReference: {fileID: 0}
+    - target: {fileID: 6004533729189729791, guid: 14fa769415dffcd42a7c4a03976d8a12, type: 3}
+      propertyPath: m_ReceiveGI
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6004533729189729791, guid: 14fa769415dffcd42a7c4a03976d8a12, type: 3}
+      propertyPath: m_CastShadows
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6004533729189729791, guid: 14fa769415dffcd42a7c4a03976d8a12, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'

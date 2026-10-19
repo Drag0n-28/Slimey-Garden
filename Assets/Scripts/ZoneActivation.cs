@@ -6,6 +6,11 @@ public class ZoneActivation : MonoBehaviour
 {
     [SerializeField] GameObject[] objects = new GameObject[0];
 
+    private void Start()
+    {
+        Switch(false);
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))

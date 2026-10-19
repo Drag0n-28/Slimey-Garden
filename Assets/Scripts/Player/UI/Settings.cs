@@ -7,6 +7,7 @@ namespace SlimeyGarden.Player.Settings
     using TMPro;
     using Unity.VisualScripting;
     using UnityEngine;
+    using UnityEngine.SceneManagement;
     using UnityEngine.UI;
 
     public class Settings : MonoBehaviour
@@ -32,7 +33,7 @@ namespace SlimeyGarden.Player.Settings
                 for (int i = Screen.resolutions.Length - 1; i >= 0; i--)
                 {
                     Resolution res = Screen.resolutions[i];
-                    options.Add(new($"{res.width}х{res.height}"));
+                    options.Add(new($"{res.width}х{res.height}@{res.refreshRateRatio}"));
                 }
 
                 D.AddOptions(options);
@@ -61,14 +62,15 @@ namespace SlimeyGarden.Player.Settings
                                     loadedOptions[pair.Key] = element.GetString();
                                     break;
                                 case JsonValueKind.Number:
-                                    if(element.TryGetSingle(out float floatValue))
-                                    {
-                                        loadedOptions[pair.Key] = floatValue;
-                                    }
-                                    else if(element.TryGetInt32(out int intValue))
+                                    if (element.TryGetInt32(out int intValue))
                                     {
                                         loadedOptions[pair.Key] = intValue;
                                     }
+                                    else if(element.TryGetSingle(out float floatValue))
+                                    {
+                                        loadedOptions[pair.Key] = floatValue;
+                                    }
+                                     
                                     break;
                                 case JsonValueKind.False or JsonValueKind.True:
                                     loadedOptions[pair.Key] = element.GetBoolean();
@@ -79,9 +81,16 @@ namespace SlimeyGarden.Player.Settings
 
                     foreach (var pair in loadedOptions)
                     {
-                        print(pair.ToString());
-                        elements[pair.Key].TrySafeSet(pair.Value);
-                        options.Add(pair.Key, pair.Value);
+                        try
+                        {
+                            elements[pair.Key].TrySafeSet(pair.Value);
+                            options.Add(pair.Key, pair.Value);
+                        }
+                        catch
+                        {
+                            Debug.LogError("Something went wrong while settings loading. Settongs config file was reseted");
+                            SaveSettings();
+                        }
                     }
 
                     ApplySettings();
@@ -96,9 +105,18 @@ namespace SlimeyGarden.Player.Settings
 
         public void ApplySettings()
         {
-            Screen.SetResolution(Screen.resolutions[(int)options["Resolution"]].width, Screen.resolutions[(int)options["Resolution"]].height, (bool)options["Fullscreen"]);
-
             SaveSettings();
+
+            Resolution res = Screen.resolutions[^((int)options["Resolution"]+1)];
+            Screen.SetResolution(res.width, res.height, (bool)options["Fullscreen"] ? FullScreenMode.FullScreenWindow : FullScreenMode.Windowed, res.refreshRateRatio);
+            QualitySettings.lodBias = (float)options["ObjectDistance"];
+            QualitySettings.globalTextureMipmapLimit = (int)options["TextureResolution"];
+            QualitySettings.anisotropicFiltering =(bool)options["AnisotropicFiltering"]? AnisotropicFiltering.Enable: AnisotropicFiltering.Disable;
+            QualitySettings.shadowDistance = (float)options["ShadowDistance"];
+            QualitySettings.terrainDetailDistance = (float)options["GrassDistance"];
+            QualitySettings.terrainPixelError = 5f - (float)options["TerrainDetailDistance"];
+            QualitySettings.terrainDetailDensityScale = (float)options["GrassDensity"] / 100;
+            
         }
 
         public void SaveSettings()
@@ -136,9 +154,18 @@ namespace SlimeyGarden.Player.Settings
             }
 
             string json = JsonSerializer.Serialize(options);
-            Debug.Log(json);
             File.WriteAllText(filePath, json);
+        }
+        public void Quit()
+        {
+            Application.Quit();
+        }
+
+        public void StartGame()
+        {
+            SceneManager.LoadSceneAsync(1);
         }
     }
 
+    
 }
