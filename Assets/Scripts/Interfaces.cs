@@ -4,6 +4,12 @@ namespace SlimeyGarden.Utilities
 
     public interface IDamagable
     {
-        public void OnDamage(float count, GameObject agressor) { }
+        public abstract void OnDamage(float count, GameObject agressor);
+    }
+
+    public interface ITool
+    {
+        public int Durability { get; set; }
+        public int Efficiency { get; set; }
     }
 }

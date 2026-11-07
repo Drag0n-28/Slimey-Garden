@@ -4,7 +4,6 @@ namespace SlimeyGarden.Player.UI.Inventory
     using SlimeyGarden.Player.Inventory.Item;
     using System;
     using System.Collections.Generic;
-    using System.Xml.Linq;
     using TMPro;
     using UnityEngine;
     using UnityEngine.UI;
@@ -37,7 +36,7 @@ namespace SlimeyGarden.Player.UI.Inventory
         private void Start()
         {
             button = GetComponent<Button>();
-
+            name = $"Slot{inventory.slots.Count}";
         }
 
         public void SetItem(KeyValuePair<ItemScriptableObject, int> item)
@@ -89,9 +88,14 @@ namespace SlimeyGarden.Player.UI.Inventory
         public void UpdateScriptVariables(ItemScript[] scripts)
         {
             itemScriptsVariables.Clear();
+
             foreach (ItemScript script in scripts)
             {
-                itemScriptsVariables.Add(script.GetType(), JsonUtility.ToJson(script));
+                try
+                {
+                    itemScriptsVariables.Add(script.GetType(), JsonUtility.ToJson(script));
+                }
+                catch { }
             }
         }
 
@@ -104,6 +108,7 @@ namespace SlimeyGarden.Player.UI.Inventory
             }
             button.interactable = false;
             inventory.GrabSlot(this);
+            //print(currentItem.Key.ToString());
         }
 
         public void SendToStorage()

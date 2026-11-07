@@ -184,9 +184,9 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 404820c4cf36ad944862fa59c56064f0, type: 2}
     - {fileID: 11400000, guid: 2384dbf2c1c420f45a792fbc315fbfb1, type: 2}
     - {fileID: 11400000, guid: 40f3693a6e37bed47894053364829062, type: 2}
-    - {fileID: 11400000, guid: e53291e5867b29b47b3e7883bf2fb1df, type: 2}
     - {fileID: 11400000, guid: f614d819abca29a4ca4b866afa7f232c, type: 2}
     - {fileID: 11400000, guid: a2c0c72ae2d96b04f89cacb8a887218d, type: 2}
+    - {fileID: 11400000, guid: e53291e5867b29b47b3e7883bf2fb1df, type: 2}
 --- !u!114 &-7906026556897207749
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -2641,7 +2641,7 @@ MonoBehaviour:
   interCascadeBorders: 1
   maxShadowDistance:
     m_OverrideState: 1
-    m_Value: 150
+    m_Value: 383
   directionalTransmissionMultiplier:
     m_OverrideState: 1
     m_Value: 1
@@ -2684,10 +2684,10 @@ MonoBehaviour:
   active: 1
   rayTracing:
     m_OverrideState: 1
-    m_Value: 0
+    m_Value: 1
   sampleCount:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 3
 --- !u!114 &8974852522407309507
 MonoBehaviour:
   m_ObjectHideFlags: 3

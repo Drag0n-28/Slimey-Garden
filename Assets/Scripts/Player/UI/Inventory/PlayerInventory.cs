@@ -49,11 +49,11 @@ namespace SlimeyGarden.Player.Inventory
                 {
                     if (!grabbedSlot.isClone)
                     {
-                        grabbedSlotTransform.anchoredPosition = Vector2.Lerp(grabbedSlotTransform.anchoredPosition, mousePoint / canvas.scaleFactor + mousePointShift, interpolationSpeed * Time.deltaTime);
+                        grabbedSlotTransform.anchoredPosition = Vector2.Lerp(grabbedSlotTransform.anchoredPosition, mousePoint * canvas.scaleFactor - new Vector2(0, 50) + mousePointShift, interpolationSpeed * Time.deltaTime);
                     }
                     else
                     {
-                        grabbedSlotTransform.anchoredPosition = Vector2.Lerp(grabbedSlotTransform.anchoredPosition, mousePoint / canvas.scaleFactor - new Vector2(0, 50), interpolationSpeed * Time.deltaTime);
+                        grabbedSlotTransform.anchoredPosition = Vector2.Lerp(grabbedSlotTransform.anchoredPosition, mousePoint * canvas.scaleFactor - new Vector2(0, 50), interpolationSpeed * Time.deltaTime);
                     }
                 }
 
@@ -248,7 +248,13 @@ namespace SlimeyGarden.Player.Inventory
 
             foreach (var script in scripts)
             {
-                newSlot.itemScriptsVariables.Add(script.GetType(), JsonUtility.ToJson(script));
+                try
+                {
+                    newSlot.itemScriptsVariables.Add(script.GetType(), JsonUtility.ToJson(script));
+                }
+                catch (System.ArgumentException)
+                {
+                }
             }
             slots.Add(newSlot);
         }

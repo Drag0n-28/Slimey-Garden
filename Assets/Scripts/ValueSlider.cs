@@ -8,7 +8,7 @@ public class ValueSlider : MonoBehaviour
     Slider slider;
     [SerializeField] TMP_Text text;
 
-    private void Start()
+    private void Awake()
     {
         slider = GetComponent<Slider>();
         OnValueChanged();

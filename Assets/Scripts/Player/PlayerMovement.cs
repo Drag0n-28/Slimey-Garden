@@ -187,11 +187,17 @@ namespace SlimeyGarden.Player
         private void OnCollisionStay(Collision collision)
         {
             //Приземление / Landing
-            if (Physics.Raycast(transform.position, Vector3.down, out RaycastHit hitinfo, 1.3f) && Vector3.Angle(Vector3.up, hitinfo.normal) < slopeAngle)
+            if (Physics.Raycast(transform.position, Vector3.down, out RaycastHit hitinfo, 1.1f) && Vector3.Angle(Vector3.up, hitinfo.normal) < slopeAngle && !InputManager.inputs["Jump"].IsPressed())
             {
                 isGrounded = true;
                 _collider.material.staticFriction = staticFriction;
                 _collider.material.dynamicFriction = dynamicFriction;
+            }
+            else
+            {
+                isGrounded = false;
+                _collider.material.staticFriction = 0;
+                _collider.material.dynamicFriction = 0;
             }
         }
 

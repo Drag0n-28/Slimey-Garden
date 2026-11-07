@@ -14,6 +14,10 @@ public class PlayerHotbar : MonoBehaviour
     public ItemObject currentItem;
     public bool isInUI;
     private PlayerController controller;
+    private void Awake()
+    {
+        VitalComponents.Register(this);
+    }
 
     private void Start()
     {
@@ -91,8 +95,15 @@ public class PlayerHotbar : MonoBehaviour
 
         foreach(var scriptVariables in slot.itemScriptsVariables)
         {
-            var newScript = item.gameObject.AddComponent(scriptVariables.Key);
-            JsonUtility.FromJsonOverwrite(scriptVariables.Value, newScript);
+            Component comp;
+            bool isComponentExists = item.TryGetComponent(scriptVariables.Key, out comp);
+            if (!isComponentExists)
+            {
+                comp = item.gameObject.AddComponent(scriptVariables.Key);
+                
+            }
+
+            JsonUtility.FromJsonOverwrite(scriptVariables.Value, comp);
         }
     }
 

@@ -7,6 +7,8 @@ namespace SlimeyGarden.Player.Settings
     using TMPro;
     using Unity.VisualScripting;
     using UnityEngine;
+    using UnityEngine.Rendering;
+    using UnityEngine.Rendering.HighDefinition;
     using UnityEngine.SceneManagement;
     using UnityEngine.UI;
 
@@ -14,6 +16,7 @@ namespace SlimeyGarden.Player.Settings
     {
         public string savingPath;
         public string fileName = "settings.json";
+        [SerializeField] VolumeProfile profile;
         [NonSerialized] public static Dictionary<string, object> options = new();
         [SerializeField] Dictionary<string, SettingEntry> elements = new();
         private string filePath;
@@ -51,11 +54,11 @@ namespace SlimeyGarden.Player.Settings
                 {
                     Dictionary<string, JsonElement> savedOptions = JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(fileContent);
 
-                    foreach(var pair in savedOptions)
+                    foreach (var pair in savedOptions)
                     {
-                        if(pair.Value is JsonElement element)
+                        if (pair.Value is JsonElement element)
                         {
-                            
+
                             switch (element.ValueKind)
                             {
                                 case JsonValueKind.String:
@@ -66,11 +69,11 @@ namespace SlimeyGarden.Player.Settings
                                     {
                                         loadedOptions[pair.Key] = intValue;
                                     }
-                                    else if(element.TryGetSingle(out float floatValue))
+                                    else if (element.TryGetSingle(out float floatValue))
                                     {
                                         loadedOptions[pair.Key] = floatValue;
                                     }
-                                     
+
                                     break;
                                 case JsonValueKind.False or JsonValueKind.True:
                                     loadedOptions[pair.Key] = element.GetBoolean();
@@ -88,8 +91,9 @@ namespace SlimeyGarden.Player.Settings
                         }
                         catch
                         {
-                            Debug.LogError("Something went wrong while settings loading. Settongs config file was reseted");
+                            Debug.LogError("Something went wrong while settings loading. Settings config file was reseted");
                             SaveSettings();
+                            break;
                         }
                     }
 
@@ -107,16 +111,24 @@ namespace SlimeyGarden.Player.Settings
         {
             SaveSettings();
 
-            Resolution res = Screen.resolutions[^((int)options["Resolution"]+1)];
+            Resolution res = Screen.resolutions[^((int)options["Resolution"] + 1)];
             Screen.SetResolution(res.width, res.height, (bool)options["Fullscreen"] ? FullScreenMode.FullScreenWindow : FullScreenMode.Windowed, res.refreshRateRatio);
             QualitySettings.lodBias = (float)options["ObjectDistance"];
             QualitySettings.globalTextureMipmapLimit = (int)options["TextureResolution"];
-            QualitySettings.anisotropicFiltering =(bool)options["AnisotropicFiltering"]? AnisotropicFiltering.Enable: AnisotropicFiltering.Disable;
+            QualitySettings.anisotropicFiltering = (bool)options["AnisotropicFiltering"] ? AnisotropicFiltering.Enable : AnisotropicFiltering.Disable;
             QualitySettings.shadowDistance = (float)options["ShadowDistance"];
             QualitySettings.terrainDetailDistance = (float)options["GrassDistance"];
             QualitySettings.terrainPixelError = 5f - (float)options["TerrainDetailDistance"];
             QualitySettings.terrainDetailDensityScale = (float)options["GrassDensity"] / 100;
-            
+            profile.TryGet<GlobalIllumination>(out  var GO);
+            GO.active = (bool)options["ScreenSpaceEffects"];
+            profile.TryGet<ScreenSpaceAmbientOcclusion>(out var SSAO);
+            SSAO.active = (bool)options["ScreenSpaceEffects"];
+            profile.TryGet<ScreenSpaceReflection>(out var SSR);
+            SSR.active = (bool)options["ScreenSpaceEffects"];
+
+
+
         }
 
         public void SaveSettings()
@@ -163,9 +175,9 @@ namespace SlimeyGarden.Player.Settings
 
         public void StartGame()
         {
-            SceneManager.LoadSceneAsync(1);
+            SceneManager.LoadScene(1);
         }
     }
 
-    
+
 }

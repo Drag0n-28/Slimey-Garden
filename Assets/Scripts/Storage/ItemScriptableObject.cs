@@ -1,6 +1,8 @@
 namespace SlimeyGarden.Player.Inventory
 {
     using System;
+    using System.Collections.Generic;
+    using Unity.Collections;
     using UnityEngine;
 
 
@@ -35,5 +37,6 @@ namespace SlimeyGarden.Player.Inventory
         public Sprite itemIcon;
         public GameObject itemPrefab;
         [Tooltip("Если у предмета есть свойства по типу прочности, заряда и т.д. Переменная должна быть false")] public bool canStack;
+        [NonSerialized] public Dictionary<string, object> data = new();
     }
 }

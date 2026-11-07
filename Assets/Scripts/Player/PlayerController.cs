@@ -1,5 +1,6 @@
 namespace SlimeyGarden.Player
 {
+    using SlimeyGarden.Player.Inventory.Item;
     using SlimeyGarden.Utilities;
     using UnityEngine;
 
@@ -58,12 +59,29 @@ namespace SlimeyGarden.Player
         {
             if (Physics.Raycast(Camera.main.ScreenPointToRay(InputManager.inputs["Point"].ReadValue<Vector2>()), out RaycastHit hit, interactionDistance, 1, QueryTriggerInteraction.Ignore))
             {
-                hit.collider.GetComponent<Interactable>().Interact();
+                if(hit.collider.TryGetComponent(out Interactable interact)) interact.Interact();
             }
         }
         public void Damage(float count)
         {
             health -= count;
+        }
+
+        public static UseContext GetCurrentContext()
+        {
+            var player = VitalComponents.Get<PlayerController>();
+            Ray ray = Camera.main.ScreenPointToRay(new(Screen.width / 2, Screen.height / 2));
+            bool isCollided = Physics.Raycast(ray, out RaycastHit hitInfo, 2f);
+            Debug.DrawRay(ray.origin, ray.direction, Color.blue);
+            if (isCollided)
+            {
+                return new(hitInfo.collider.gameObject, hitInfo, player);
+
+            }
+            else
+            {
+                return new(null, hitInfo, player);
+            }
         }
     }
 

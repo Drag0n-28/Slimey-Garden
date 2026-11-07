@@ -7,22 +7,34 @@ namespace SlimeyGarden.Player.Inventory
     using System.Collections.Generic;
     using UnityEngine;
 
-
+    [RequireComponent(typeof(Rigidbody))]
     public class ItemObject : Interactable
     {
         [SerializeField] ItemScriptableObject presetItem;
         [SerializeField] int presetCount;
         public List<ItemScript> itemScripts = new();
-        [NonSerialized] public KeyValuePair<ItemScriptableObject, int> item;
+        [NonSerialized] public KeyValuePair<ItemScriptableObject, int> item = new();
         private PlayerInventory inventory;
         private Rigidbody rb;
+        [SerializeField] Transform handlePos;
         private void Start()
         {
             rb = GetComponent<Rigidbody>();
             inventory = VitalComponents.Get<PlayerInventory>();
-            if (presetItem != null)
+            if (presetItem != null && item.Key == null)
             {
                 item = new KeyValuePair<ItemScriptableObject, int>(presetItem, presetCount);
+            }
+
+            if (handlePos != null)
+            {
+                Vector3 deltaPos = handlePos.position - transform.position;
+                transform.position += deltaPos;
+            }
+
+            if(item.Key != null)
+            {
+                rb.mass = item.Key.weight * item.Value;
             }
         }
         public void Initialize(KeyValuePair<ItemScriptableObject, int> item)
