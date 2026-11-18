@@ -18,5 +18,5 @@ MonoBehaviour:
   volume: 0.5
   foodSaturation: 0
   itemIcon: {fileID: 0}
-  itemPrefab: {fileID: 0}
+  itemPrefab: {fileID: 967839581678998993, guid: c3f056c8bddb42e4c8b28faba5bb24bb, type: 3}
   canStack: 1

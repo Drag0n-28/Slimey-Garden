@@ -241,7 +241,7 @@ MonoBehaviour:
     waterScriptInteractionsMode: 0
     waterFullCPUSimulation: 0
     waterCausticsMeshResolution: 256
-    supportComputeThickness: 0
+    supportComputeThickness: 1
     computeThicknessResolution: 2
     computeThicknessLayerMask:
       serializedVersion: 2

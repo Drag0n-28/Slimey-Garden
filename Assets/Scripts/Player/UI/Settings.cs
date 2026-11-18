@@ -5,7 +5,6 @@ namespace SlimeyGarden.Player.Settings
     using System.IO;
     using System.Text.Json;
     using TMPro;
-    using Unity.VisualScripting;
     using UnityEngine;
     using UnityEngine.Rendering;
     using UnityEngine.Rendering.HighDefinition;
@@ -120,15 +119,13 @@ namespace SlimeyGarden.Player.Settings
             QualitySettings.terrainDetailDistance = (float)options["GrassDistance"];
             QualitySettings.terrainPixelError = 5f - (float)options["TerrainDetailDistance"];
             QualitySettings.terrainDetailDensityScale = (float)options["GrassDensity"] / 100;
-            profile.TryGet<GlobalIllumination>(out  var GO);
-            GO.active = (bool)options["ScreenSpaceEffects"];
-            profile.TryGet<ScreenSpaceAmbientOcclusion>(out var SSAO);
-            SSAO.active = (bool)options["ScreenSpaceEffects"];
-            profile.TryGet<ScreenSpaceReflection>(out var SSR);
-            SSR.active = (bool)options["ScreenSpaceEffects"];
 
-
-
+            if (profile.TryGet<GlobalIllumination>(out var GO))
+                GO.active = (bool)options["ScreenSpaceEffects"];
+            if (profile.TryGet<ScreenSpaceAmbientOcclusion>(out var SSAO))
+                SSAO.active = (bool)options["ScreenSpaceEffects"];
+            if (profile.TryGet<ScreenSpaceReflection>(out var SSR))
+                SSR.active = (bool)options["ScreenSpaceEffects"];
         }
 
         public void SaveSettings()

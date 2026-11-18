@@ -116,15 +116,15 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Stone2:
-        m_Texture: {fileID: 2800000, guid: 82f77f78cb9f4a44a9d091ef3a924795, type: 3}
+        m_Texture: {fileID: 2800000, guid: 73dc766ac5fa62945ae2c36728b453ba, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Stone2_Mask_1:
-        m_Texture: {fileID: 2800000, guid: 45cb561eec893af47a30b58a2d2f24db, type: 3}
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Stone2_Normal_1:
-        m_Texture: {fileID: 2800000, guid: 6b25d6b2b02e271438008e89f360e96f, type: 3}
+        m_Texture: {fileID: 2800000, guid: 3407f6fe2a8a57a44b1103848e0ac6cf, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SubsurfaceMaskMap:

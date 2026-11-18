@@ -2,6 +2,7 @@ namespace SlimeyGarden.Player.UI.Inventory
 {
     using SlimeyGarden.Player.Inventory;
     using SlimeyGarden.Player.Inventory.Item;
+    using SlimeyGarden.Player.UI.Translation;
     using System;
     using System.Collections.Generic;
     using TMPro;
@@ -54,6 +55,7 @@ namespace SlimeyGarden.Player.UI.Inventory
 
         void UpdateSlotAppearance()
         {
+            string translatedName = TranslationDatabase.GetTranslation(currentItem.Key.itemID);
             if (currentItem.Key.itemIcon != null)
             {
                 icon.sprite = currentItem.Key.itemIcon;
@@ -65,11 +67,11 @@ namespace SlimeyGarden.Player.UI.Inventory
 
             if (currentItem.Value > 1)
             {
-                label.text = $"{currentItem.Key.itemID} õ{currentItem.Value}";
+                label.text = $"{translatedName} õ{currentItem.Value}";
             }
             else
             {
-                label.text = currentItem.Key.itemID;
+                label.text = translatedName;
             }
         }
 

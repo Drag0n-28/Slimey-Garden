@@ -1,4 +1,3 @@
-using SlimeyGarden.Player;
 using SlimeyGarden.Player.Inventory;
 using SlimeyGarden.Utilities;
 using System;
@@ -11,7 +10,7 @@ public class Extractable : MonoBehaviour, IDamagable
     public int chopCount;
     public int contentCount;
     [SerializeField] public Dictionary<ItemScriptableObject, int> tools = new();
-    [SerializeField] int logSpawnSpacing;
+    [SerializeField] Vector3 lootSpawnRange;
     public ItemScriptableObject scriptableObject;
     private static PlayerHotbar hotbar;
     private bool canSpawnLoot;
@@ -20,7 +19,7 @@ public class Extractable : MonoBehaviour, IDamagable
     private void Awake()
     {
         content = new KeyValuePair<ItemScriptableObject, int>(scriptableObject, contentCount);
-        SceneManager.sceneUnloaded += (scene) =>{ canSpawnLoot = false; };
+        SceneManager.sceneUnloaded += (scene) => { canSpawnLoot = false; };
     }
 
     private bool IsSceneUnloading()
@@ -57,7 +56,7 @@ public class Extractable : MonoBehaviour, IDamagable
         for (int i = 0; i < content.Value; i++)
         {
             GameObject obj = Instantiate(content.Key.itemPrefab);
-            obj.transform.position = transform.position + new Vector3(UnityEngine.Random.Range(0, 0.2f), logSpawnSpacing * i, UnityEngine.Random.Range(0, 0.2f));
+            obj.transform.position = transform.position + new Vector3(UnityEngine.Random.Range(-1f, 1f) * lootSpawnRange.x, UnityEngine.Random.Range(0, 1f) * lootSpawnRange.y, UnityEngine.Random.Range(-1f, 1f) * lootSpawnRange.z);
         }
     }
 

@@ -462,7 +462,7 @@ MonoBehaviour:
     m_Value: 8000
   shadowOpacity:
     m_OverrideState: 1
-    m_Value: 0.355
+    m_Value: 0
   shadowOpacityFallback:
     m_OverrideState: 0
     m_Value: 0

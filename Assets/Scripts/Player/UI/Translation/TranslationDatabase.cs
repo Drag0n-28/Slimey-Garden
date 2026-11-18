@@ -42,12 +42,28 @@ namespace SlimeyGarden.Player.UI.Translation
 
         public static string GetTranslation(string language, string key)
         {
-            return languages[(language, key)];
+            try
+            {
+                return languages[(language, key)];
+            }
+            catch
+            {
+                Debug.LogError($"The translation {key} in {language} is doesn't exists");
+                return key;
+            }
         }
 
         public static string GetTranslation(string key)
         {
-            return languages[(currentLanguage, key)];
+            try
+            {
+                return languages[(currentLanguage, key)];
+            }
+            catch
+            {
+                Debug.LogError($"The translation {key} in {currentLanguage} is doesn't exists");
+                return key;
+            }
         }
 
     }

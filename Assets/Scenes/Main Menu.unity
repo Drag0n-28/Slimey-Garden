@@ -704,7 +704,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SlimeyGarden.Player.Settings.Settings
   savingPath: 
   fileName: settings.json
-  profile: {fileID: 0}
+  profile: {fileID: 11400000, guid: da7b0dc15e456cd41ba8ab2edc8f1648, type: 2}
   elements:
   - key: Resolution
     value: {fileID: 1909874443}
@@ -1544,7 +1544,7 @@ MonoBehaviour:
   m_Elasticity: 0.1
   m_Inertia: 1
   m_DecelerationRate: 0.135
-  m_ScrollSensitivity: 1
+  m_ScrollSensitivity: 3.52
   m_Viewport: {fileID: 553406801}
   m_HorizontalScrollbar: {fileID: 860494831}
   m_VerticalScrollbar: {fileID: 1415598246}
