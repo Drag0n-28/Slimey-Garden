@@ -9096,7 +9096,12 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 873180799131233096, guid: cede8d20445eaad4eb649e96493832f3, type: 3}
+    - {fileID: 1858960656762271482, guid: cede8d20445eaad4eb649e96493832f3, type: 3}
+    - {fileID: 1587672404811975928, guid: cede8d20445eaad4eb649e96493832f3, type: 3}
+    - {fileID: 3445485037380540871, guid: cede8d20445eaad4eb649e96493832f3, type: 3}
+    - {fileID: 7446721763526190646, guid: cede8d20445eaad4eb649e96493832f3, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cede8d20445eaad4eb649e96493832f3, type: 3}
@@ -12356,7 +12361,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.0007745059}
+  m_AnchoredPosition: {x: 0, y: 0.000038779293}
   m_SizeDelta: {x: 0, y: 300}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1519773024
